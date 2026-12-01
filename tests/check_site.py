@@ -30,13 +30,12 @@ PAGES = [
     ("/produtos/get-it-vac/", "/en/products/get-it-vac/"),
 ]
 
+# 2026-12-01: rodapé reduzido por decisão do titular (firma, sede abreviada e NIPC). O tipo, a morada completa e
+# o capital social ficam na Ficha (página Sobre) e nos Termos.
 LEGAL_FOOTER = {
-    "pt-PT": ["THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA", "Sociedade unipessoal por quotas",
-              "Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos", "Conservatória do Registo Comercial",
-              "519573021", "Capital social 7.660,00 €"],
-    "en": ["THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA", "single-member private limited company",
-           "Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos", "Commercial Registry",
-           "519573021", "Share capital €7,660.00"],
+    "pt-PT": ["THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA", "Sede: Sobral da Lagoa, Óbidos", "NIPC 519573021"],
+    "en": ["THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA", "Registered office: Sobral da Lagoa, Óbidos",
+           "NIPC 519573021"],
 }
 
 # DL 74/2017: acesso ao Livro de Reclamações Eletrónico visível em todas as páginas.
@@ -87,19 +86,18 @@ EMAIL = "hello@thr33.xyz"
 PHONE_HREF = "tel:+351936466845"
 FOOTER_LINE1 = {"pt-PT": ["/privacidade/", "/termos/", "/cookies/"], "en": ["/en/privacy/", "/en/terms/", "/en/cookies/"]}
 # Ficha (#33): fim da página Sobre, chave/valor em mono como créditos, com os dados do rodapé legal.
+# 2026-12-01: sem tipo, D-U-N-S, capital social nem CAE (decisão do titular; estão nos registos oficiais).
 # (termo, excerto que tem de estar no valor e na linha legal do rodapé; None = só o termo)
 FICHA = {
     "pt-PT": [("Firma", "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA"),
-              ("Tipo", "Sociedade unipessoal por quotas"), ("Constituição", None),
-              ("Sede", "Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos"), ("NIPC", "519573021"),
-              ("D-U-N-S", None), ("Capital social", "7.660,00 €"), ("CAE", None)],
+              ("Constituição", None),
+              ("Sede", "Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos"), ("NIPC", "519573021")],
     "en": [("Legal name", "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA"),
-           ("Type", "single-member private limited company"), ("Incorporated", None),
-           ("Registered office", "Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos"), ("Tax number (NIPC)", "519573021"),
-           ("D-U-N-S", None), ("Share capital", "€7,660.00"), ("Activity codes (CAE)", None)],
+           ("Incorporated", None),
+           ("Registered office", "Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos"), ("Tax number (NIPC)", "519573021")],
 }
 FICHA_LABEL = {"pt-PT": "(Ficha)", "en": "(Fact sheet)"}
-FICHA_EXTRA = {"pt-PT": {"Constituição": "2026", "D-U-N-S": "348597205"}, "en": {"Incorporated": "2026", "D-U-N-S": "348597205"}}
+FICHA_EXTRA = {"pt-PT": {"Constituição": "2026"}, "en": {"Incorporated": "2026"}}
 # Marquee (#28): competências em loop na página inicial; a cópia para o loop não é lida duas vezes.
 MARQUEE = {
     "pt-PT": ["Consultoria", "Web", "Apps", "UX/UI", "Hardware", "Jogos", "Realidade aumentada", "Laravel"],
@@ -560,7 +558,8 @@ def check_ficha(check, url, html, lang, is_about):
     for term, needle in FICHA[lang]:
         if needle and term in values:
             check(needle.lower() in values[term].lower(), f"{url}: Ficha '{term}' devia conter '{needle}'")
-            check(needle.lower() in legal_text.lower(), f"{url}: rodapé legal sem '{needle}' (Ficha e rodapé têm de bater certo)")
+            if any(needle.lower() in f.lower() for f in LEGAL_FOOTER[lang]):
+                check(needle.lower() in legal_text.lower(), f"{url}: rodapé legal sem '{needle}' (Ficha e rodapé têm de bater certo)")
     for term, value in FICHA_EXTRA[lang].items():
         check(values.get(term) == value, f"{url}: Ficha '{term}' devia ser {value}")
 
@@ -866,8 +865,10 @@ POSITIONING = {"pt-PT": "estúdio de tecnologia interativa", "en": "interactive 
 HERO_LEAD = {"pt-PT": "Aplicações iOS e Android, plataformas e experiências interativas, do software ao hardware.",
              "en": "iOS and Android apps, platforms and interactive experiences, from software to hardware."}
 OG_ALT = {"pt-PT": "imagine, nós construímos", "en": "you imagine, we build"}
-FOUNDER = {"pt-PT": "Fundada por Thiago Oliveira, engenheiro de software com mais de 10 anos de experiência.",
-           "en": "Founded by Thiago Oliveira, Software Engineer with over 10 years of experience."}
+FOUNDER = {"pt-PT": "Fundada por Thiago Oliveira, engenheiro de software com mais de 10 anos de experiência em diferentes "
+                    "mercados na Europa e nas Américas.",
+           "en": "Founded by Thiago Oliveira, Software Engineer with over 10 years of experience across different markets "
+                 "in Europe and the Americas."}
 RETIRED_COPY = re.compile(
     r"produto digital em|estúdio de produto digital|estúdio independente de produto digital|digital product studio"
     r"|estúdio pequeno|small studio|quem fundou|sem intermediários|its founder|the founder|no middlemen"
@@ -942,27 +943,28 @@ def check_grid3_css(check):
 
 
 def check_hero_drift(check):
-    """#58: manchas do hero em deriva aleatória (site.js), só transform e opacity, em pausa fora do ecrã
-    e com o separador escondido; sem keyframes fixas no CSS e paradas com reduced motion."""
+    """#58: manchas do hero em deriva (site.js), só transform e opacity, em pausa fora do ecrã e com o
+    separador escondido; sem keyframes fixas no CSS e paradas com reduced motion."""
     css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
     check(not re.search(r"@keyframes drift|animation: drift", css), "site.css: as manchas já não usam keyframes fixas (drift-*)")
     js = (ROOT / SITE_JS.lstrip("/")).read_text(encoding="utf-8")
     body = js_function(js, "driftBlobs") or ""
-    check(body, "site.js: falta driftBlobs (deriva aleatória das manchas)")
-    for needle, why in (("Math.random", "trajetos aleatórios"), (".animate(", "Web Animations"),
+    check(body, "site.js: falta driftBlobs (deriva das manchas)")
+    for needle, why in (("reducedMotion", "parado com reduced motion"), ("Math.random", "cada visita começa diferente"),
+                        ("requestAnimationFrame", "anima por frame"), ("cancelAnimationFrame", "pausa"),
                         ("IntersectionObserver", "pausa fora do ecrã"), ("visibilitychange", "pausa com o separador escondido"),
-                        (".pause()", "pausa"), ("transform:", "anima transform"), ("opacity:", "anima opacity")):
+                        ("style.transform", "anima transform"), ("style.opacity", "anima opacity")):
         check(needle in body, f"site.js: driftBlobs sem {needle} ({why})")
-    props = set(re.findall(r"\{\s*(\w+):", body)) | set(re.findall(r",\s*(\w+):\s*[^,}]+\}", body))
-    keyframe_props = {p for p in props if p in ("top", "left", "right", "bottom", "width", "height", "filter", "background")}
-    check(not keyframe_props, f"site.js: driftBlobs só anima transform e opacity, anima {sorted(keyframe_props)}")
+    styled = set(re.findall(r"\.style\.(\w+)\s*=", body))
+    check(styled <= {"transform", "opacity"}, f"site.js: driftBlobs só anima transform e opacity, anima {sorted(styled)}")
     check(re.search(r"driftBlobs\(hero\)", js), "site.js: driftBlobs não é chamado com o hero")
-    # #63: espectro que se nota. Trajetos curvos de 25 a 40 s por perna, amplitude de 35% do hero, e a camada
-    # cónica a rodar em 90 s. O desfoque é estático: nada anima filter.
-    for needle, why in (("0.35", "amplitude de ~35% do hero"), ("25000", "pernas de 25 s no mínimo"),
-                        ("40000", "pernas de 40 s no máximo"), ("90000", "a camada cónica dá uma volta em 90 s"),
+    # Movimento contínuo por soma de senos (sem percursos nem onfinish), tempo acumulado com dt limitado a 50 ms
+    # para não saltar ao retomar; a opacidade nunca passa a do CSS (fator ≤ 1); a camada cónica roda em 30 s.
+    for needle, why in (("Math.sin", "soma de senos"), ("Math.min(now - last, 50)", "dt limitado a 50 ms"),
+                        ("0.8 + 0.2 *", "opacidade até à do CSS, nunca acima"), ("360 * t / 30", "a camada cónica dá uma volta em 30 s"),
                         ("rotate(", "a camada cónica roda"), (".spectrum", "a camada cónica entra na pausa")):
         check(needle in body, f"site.js: driftBlobs sem {needle} ({why})")
+    check("onfinish" not in body and ".animate(" not in body, "site.js: driftBlobs sem percursos (nem onfinish nem Web Animations)")
     check("filter" not in body, "site.js: driftBlobs não anima filter")
     plain = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     check(not re.search(r"@keyframes[^{]*\{[^@]*?filter", plain) and not re.search(r"transition:[^;]*filter", plain),
@@ -1009,6 +1011,7 @@ GET_IT_VAC_TAG = "Caso de estudo · Web Summit Lisboa 2026 (unofficial stand)"
 # Botão "Jogar": muda para /home quando a landing estiver no ar (#54), aqui e nos conteúdos.
 GET_IT_VAC_PLAY = "https://vac.navego.pt"
 # #59: debaixo dos Resultados só o botão "Jogar"; o bloco final pergunta "Quer um jogo…?" e leva ao contacto.
+# 2026-12-01: o botão "Jogar" volta também à cabeça da página, logo a seguir à imagem principal (e só aí).
 GET_IT_VAC_BUTTONS = {"pt-PT": ("Jogar o Get It Vac", "Quer um jogo para o seu evento?"),
                       "en": ("Play Get It Vac", "Want a game for your event?")}
 GET_IT_VAC_RESULTS = {"pt-PT": "resultados", "en": "results"}
@@ -1116,9 +1119,12 @@ def check_get_it_vac(check, url, html, lang, page):
     check(re.search(rf'</dl>\s*(?:<p class="note">.*?</p>\s*)?<div class="actions">\s*<a class="btn btn-primary" '
                     rf'href="{re.escape(GET_IT_VAC_PLAY)}" target="_blank" rel="noopener noreferrer">{play}</a>\s*</div>', body, re.S),
           f"{url}: debaixo dos Resultados tem de estar o botão '{play}' para {GET_IT_VAC_PLAY}")
-    check(len(re.findall(r'class="btn ', main)) == 2, f"{url}: só o botão '{play}' e o do bloco final")
+    check(len(re.findall(r'class="btn ', main)) == 3, f"{url}: só o botão '{play}' (cabeça e Resultados) e o do bloco final")
     head = re.search(r'<section class="page-head">(.*?)</section>', main, re.S)
-    check(head is not None and 'class="actions"' not in head.group(1), f"{url}: os botões saem da cabeça da página")
+    check(head is not None and re.search(rf'</figure>\s*<div class="actions">\s*<a class="btn btn-primary" '
+                                         rf'href="{re.escape(GET_IT_VAC_PLAY)}" target="_blank" rel="noopener noreferrer">'
+                                         rf'{play}</a>\s*</div>\s*</div>', head.group(1)),
+          f"{url}: na cabeça, só o botão '{play}', logo a seguir à imagem principal")
     check(re.search(r'id="(?:resumo|summary)"', main) is None, f"{url}: o bloco de resumo sai (#59)")
     cta = re.search(r'<h2 class="cta-title"[^>]*>(.*?)</h2>', main, re.S)
     check(cta is not None and cta.group(1) == event, f"{url}: o bloco final pergunta '{event}'")

@@ -18,7 +18,7 @@
       "cookies": "Política de cookies"
     },
     "complaints": "Livro de Reclamações",
-    "legal": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA · Sociedade unipessoal por quotas · Sede: Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos · Conservatória do Registo Comercial (RNPC) · Matrícula e NIPC 519573021 · Capital social 7.660,00 €",
+    "legal": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA · Sede: Sobral da Lagoa, Óbidos · NIPC 519573021",
     "menu_open": "Abrir menu",
     "menu_close": "Fechar menu",
     "menu_label": "Menu",
@@ -49,7 +49,7 @@
     {
       "id": "get-it-vac",
       "name": "Get It Vac",
-      "text": "Um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador no telemóvel. Fizemo-lo em 5 dias.",
+      "text": "Um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador no telemóvel.",
       "image": {
         "art": "get-it-vac",
         "alt": "Cartaz do Get It Vac em pixel art: os navegadores nos robôs aspiradores, à frente do casario de Lisboa."
@@ -231,8 +231,7 @@
           "paragraphs": [
             "Somos um estúdio independente de tecnologia interativa. Juntamos hardware, software e realidade aumentada para criar aplicações, plataformas e experiências interativas, como jogos para eventos.",
             "Quando um projeto o pede, juntamos parceiros de confiança em design, desenvolvimento e realidade aumentada, sempre com um único ponto de contacto do lado da Thr33 Labs.",
-            "Para além do trabalho para clientes, desenvolvemos produtos próprios, como o <a href=\"/produtos/\">Vizia</a>, de realidade aumentada.",
-            "Fundada por Thiago Oliveira, engenheiro de software com mais de 10 anos de experiência."
+            "Fundada por Thiago Oliveira, engenheiro de software com mais de 10 anos de experiência em diferentes mercados na Europa e nas Américas."
           ],
           "label": "Estúdio"
         },
@@ -267,10 +266,6 @@
               "value": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA"
             },
             {
-              "term": "Tipo",
-              "value": "Sociedade unipessoal por quotas"
-            },
-            {
               "term": "Constituição",
               "value": "2026"
             },
@@ -281,18 +276,6 @@
             {
               "term": "NIPC",
               "value": "519573021"
-            },
-            {
-              "term": "D-U-N-S",
-              "value": "348597205"
-            },
-            {
-              "term": "Capital social",
-              "value": "7.660,00 €"
-            },
-            {
-              "term": "CAE",
-              "value": "62100, 62201 e 62900"
             }
           ],
           "label": "Ficha"
@@ -737,7 +720,7 @@
     },
     "get-it-vac": {
       "title": "Get It Vac · Caso de estudo · Thr33 Labs",
-      "description": "Caso de estudo da Thr33 Labs: um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador, AR e dados anónimos, feito em 5 dias.",
+      "description": "Caso de estudo da Thr33 Labs: um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador, AR e dados anónimos.",
       "og_image": "/assets/og-get-it-vac.png",
       "og_image_alt": "Get It Vac, caso de estudo da Thr33 Labs, estúdio de tecnologia interativa",
       "head": {
@@ -754,11 +737,19 @@
         },
         "h1": "Get It Vac",
         "eyebrow": "Caso de estudo · Web Summit Lisboa 2026 (<span lang=\"en\">unofficial stand</span>)",
-        "lead": "Um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador no telemóvel, fotografias, realidade aumentada e dados anónimos. Fizemo-lo em 5 dias.",
+        "lead": "Um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador no telemóvel, fotografias, realidade aumentada e dados anónimos.",
         "image": {
           "name": "get-it-vac/hero",
           "alt": "Ilustração do ecrã do Get It Vac: o mini robô aspirador numa corrida em pixel art pelos bairros de Lisboa."
-        }
+        },
+        "image_actions": [
+          {
+            "text": "Jogar o Get It Vac",
+            "href": "https://vac.navego.pt",
+            "style": "primary",
+            "external": true
+          }
+        ]
       },
       "sections": [
         {

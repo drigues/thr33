@@ -18,7 +18,7 @@
       "cookies": "Cookie policy"
     },
     "complaints": "Complaints Book (Livro de Reclamações)",
-    "legal": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA · A single-member private limited company (sociedade unipessoal por quotas) · Registered office: Beco da Serra, 2, Sobral da Lagoa, 2510-651 Óbidos, Portugal · Portuguese Commercial Registry (RNPC) · Registration and tax number (NIPC) 519573021 · Share capital €7,660.00",
+    "legal": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA · Registered office: Sobral da Lagoa, Óbidos · NIPC 519573021",
     "menu_open": "Open menu",
     "menu_close": "Close menu",
     "menu_label": "Menu",
@@ -49,7 +49,7 @@
     {
       "id": "get-it-vac",
       "name": "Get It Vac",
-      "text": "An arcade game controlled by an internet-connected mini robot vacuum, with phone multiplayer. We built it in 5 days.",
+      "text": "An arcade game controlled by an internet-connected mini robot vacuum, with phone multiplayer.",
       "image": {
         "art": "get-it-vac",
         "alt": "Get It Vac poster in pixel art: the navigators on their robot vacuums, in front of Lisbon's houses."
@@ -231,8 +231,7 @@
           "paragraphs": [
             "We are an independent interactive technology studio. We bring together hardware, software and augmented reality to create apps, platforms and interactive experiences, such as games for events.",
             "When a project calls for it, we bring in trusted partners in design, development and augmented reality, always with a single point of contact at Thr33 Labs.",
-            "Besides client work, we build our own products, such as <a href=\"/en/products/\">Vizia</a>, an augmented reality product.",
-            "Founded by Thiago Oliveira, Software Engineer with over 10 years of experience."
+            "Founded by Thiago Oliveira, Software Engineer with over 10 years of experience across different markets in Europe and the Americas."
           ],
           "label": "Studio"
         },
@@ -267,10 +266,6 @@
               "value": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA"
             },
             {
-              "term": "Type",
-              "value": "Single-member private limited company (sociedade unipessoal por quotas)"
-            },
-            {
               "term": "Incorporated",
               "value": "2026"
             },
@@ -281,18 +276,6 @@
             {
               "term": "Tax number (NIPC)",
               "value": "519573021"
-            },
-            {
-              "term": "D-U-N-S",
-              "value": "348597205"
-            },
-            {
-              "term": "Share capital",
-              "value": "€7,660.00"
-            },
-            {
-              "term": "Activity codes (CAE)",
-              "value": "62100, 62201 and 62900"
             }
           ],
           "label": "Fact sheet"
@@ -737,7 +720,7 @@
     },
     "get-it-vac": {
       "title": "Get It Vac · Case study · Thr33 Labs",
-      "description": "A Thr33 Labs case study: an arcade game controlled by an internet-connected mini robot vacuum, with multiplayer, AR and anonymous data, built in 5 days.",
+      "description": "A Thr33 Labs case study: an arcade game controlled by an internet-connected mini robot vacuum, with multiplayer, AR and anonymous data.",
       "og_image": "/assets/og-get-it-vac.png",
       "og_image_alt": "Get It Vac, a case study by Thr33 Labs, interactive technology studio",
       "head": {
@@ -754,11 +737,19 @@
         },
         "h1": "Get It Vac",
         "eyebrow": "<span lang=\"pt-PT\">Caso de estudo</span> · Web Summit Lisboa 2026 (unofficial stand)",
-        "lead": "An arcade game controlled by an internet-connected mini robot vacuum, with phone multiplayer, photos, augmented reality and anonymous data. We built it in 5 days.",
+        "lead": "An arcade game controlled by an internet-connected mini robot vacuum, with phone multiplayer, photos, augmented reality and anonymous data.",
         "image": {
           "name": "get-it-vac/hero",
           "alt": "Illustration of the Get It Vac screen: the mini robot vacuum on a pixel art race through Lisbon's neighbourhoods."
-        }
+        },
+        "image_actions": [
+          {
+            "text": "Play Get It Vac",
+            "href": "https://vac.navego.pt",
+            "style": "primary",
+            "external": true
+          }
+        ]
       },
       "sections": [
         {

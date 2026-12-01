@@ -168,9 +168,9 @@ html.menu-open { overflow: hidden; }
 .page-head h1 { font-size: var(--text-h2); font-weight: 500; letter-spacing: -0.03em; line-height: 1; max-width: 18ch; }
 
 /* Espectro do hero (#63): 5 manchas dentro do hero (Telha, Lagoa, Atlântico e dois tons entre eles) e uma
-   camada cónica que roda devagar por baixo, para as cores passarem umas para as outras. O site.js faz a deriva
-   (trajetos curvos de 25 a 40 s, ~35% do hero) e a rotação (90 s), só em transform e opacity, em pausa fora do
-   ecrã. O desfoque está nos próprios gradientes (paragens suaves): nada de filter, nada para recalcular a cada
+   camada cónica que roda por baixo, para as cores passarem umas para as outras. O site.js faz a deriva (soma
+   de senos, com zoom por cor), a rotação (30 s) e a respiração da camada cónica, só em transform e opacity, em
+   pausa fora do ecrã. O desfoque está nos próprios gradientes (paragens suaves): nada de filter, nada para recalcular a cada
    frame. Sem JS ou com reduced motion fica tudo parado.
    Contraste: as cores vão a 60% sobre o fundo e as manchas a 0.5. No pior caso (duas manchas sobrepostas no
    pico da camada cónica) o texto fica a 4.9:1 no claro e no escuro. Não subir sem refazer as contas. */
@@ -277,6 +277,35 @@ html.menu-open { overflow: hidden; }
 .icon { width: 1.5rem; height: 1.5rem; }
 .service-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
 .service-head .card-icon, .service-head .label { margin-bottom: 0; }
+
+/* Cores dos serviços e do processo (#65). Cada serviço tem uma cor sólida da paleta: Atlântico, Lagoa e Telha,
+   no ícone e numa barra no topo do cartão (o fundo não se tinge: o texto em Pedra desceria abaixo de AA).
+   O processo não repete essa ordem: os 3 passos partilham um só gradiente, o espectro do hero (Telha, Ameixa,
+   Atlântico, Mar, Lagoa), e cada passo mostra o seu terço, no ícone e na barra, que lida de passo a passo
+   continua. Símbolo em Cal sobre as cores escuras e em Tinta sobre Telha (5.15:1); no escuro tudo em Tinta. */
+.card-service, .card-step { position: relative; overflow: hidden; }
+.card-service::before, .card-step::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--tone);
+}
+.card-service:nth-child(3n+1), .service:nth-of-type(3n+1) { --tone: var(--link); --on-tone: var(--paper); }
+.card-service:nth-child(3n+2), .service:nth-of-type(3n+2) { --tone: var(--secondary); --on-tone: var(--paper); }
+.card-service:nth-child(3n), .service:nth-of-type(3n) { --tone: var(--accent); --on-tone: var(--on-accent); }
+.card-service .card-icon, .service .card-icon { background: var(--tone); color: var(--on-tone); }
+/* Numeral e "Ver mais" na cor do serviço. Em texto pequeno sobre o cartão (--surface) a cor pura não chega a AA
+   (Telha 2.95:1 e Lagoa 4.44:1 no claro), por isso puxa-se para a --ink: Tinta no claro, Cal no escuro. Mínimo
+   4.77:1 nos dois modos; Atlântico passa puro (5.88:1 e 4.63:1). */
+.card-service:nth-child(3n+1) { --tone-text: var(--link); }
+.card-service:nth-child(3n+2) { --tone-text: color-mix(in srgb, var(--secondary) 92%, var(--ink)); }
+.card-service:nth-child(3n) { --tone-text: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+.card-service .num, .card-service .more { color: var(--tone-text); }
+.card-step {
+  --tone: linear-gradient(90deg, var(--telha), color-mix(in srgb, var(--telha) 50%, var(--link)), var(--link),
+    color-mix(in srgb, var(--secondary) 50%, var(--link)), var(--secondary)) 0 0 / 300% 100%;
+}
+.card-step:nth-child(2) { --pos: 50%; }
+.card-step:nth-child(3) { --pos: 100%; }
+.card-step::before, .card-step .card-icon { background: var(--tone); background-position: var(--pos, 0%) 0; }
+.card-step .card-icon { background-size: 300% 100%; }
 
 /* Links soltos (ver mais, menu, rodapé): sublinhado que cresce da esquerda. Links no meio do texto
    mantêm o sublinhado normal, para se distinguirem sem depender da cor. */
