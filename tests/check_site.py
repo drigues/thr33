@@ -65,7 +65,7 @@ HERO_LABEL = {"pt-PT": "(Thr33 Labs / ©2026) Estúdio de tecnologia interativa"
 # #63: "explorado" lia-se também no sentido negativo. Título com o destaque na última palavra e subtítulo novo.
 HERO_H1 = {"pt-PT": "Imagine. Nós construímos.", "en": "You imagine. We build."}
 HERO_ACCENT = {"pt-PT": "construímos.", "en": "build."}
-HERO_SUBTITLE = {"pt-PT": "Experiências que ficam na memória.", "en": "Experiences people remember."}
+HERO_SUBTITLE = {"pt-PT": "Experiências que ficam na memória.", "en": "Experiences that linger."}
 # 2026-11-27: título em 2 linhas fixas; a segunda nunca quebra.
 HERO_LINES = {"pt-PT": ["Imagine.", "Nós construímos."], "en": ["You imagine.", "We build."]}
 RETIRED_HERO = re.compile(r"explorad|explored", re.I)
