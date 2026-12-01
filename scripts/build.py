@@ -397,6 +397,8 @@ def page_head(head):
         parts.append(actions(head["actions"]))
     if head.get("image"):
         parts.append(f'<figure class="case-hero">{picture(head["image"], eager=True)}</figure>')
+    if head.get("image_actions"):
+        parts.append(actions(head["image_actions"]))  # botões logo a seguir à imagem principal (Get It Vac: Jogar)
     if head.get("scroll_hint"):
         parts.append(f'<p class="hero-scroll" aria-hidden="true">{head["scroll_hint"]}</p>')
     cls = "hero" if is_hero else "page-head"

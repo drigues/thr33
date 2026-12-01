@@ -50,51 +50,60 @@ function followPointer(hero) {
   });
 }
 
-/* Espectro do hero (#63): cada mancha vai de um ponto aleatório a outro por uma curva (Bézier quadrática com
-   um ponto de controlo também aleatório), cada perna em 25 a 40 s, até ~35% do hero para cada lado; e a camada
-   cónica roda uma volta em 90 s. Só transform e opacity (Web Animations). A opacidade nunca passa a do CSS, por
-   causa do contraste do texto. Pára quando o hero sai do ecrã ou o separador fica escondido, e não corre com
-   reduced motion (fica tudo parado). */
+/* Espectro do hero (#63): cada mancha segue uma soma de senos com períodos desencontrados (~11 a 17 s os
+   principais), por isso o movimento é contínuo e orgânico, sem percursos, sem loop visível e sem saltos. Cada
+   cor faz zoom in / zoom out (0,72× a 1,28×) com as fases espalhadas, e a opacidade acompanha o zoom sem nunca
+   passar a do CSS, por causa do contraste do texto. A camada cónica roda uma volta em 30 s e "respira"
+   (0,83× a 1,17×). requestAnimationFrame, só transform e opacity. Pára quando o hero sai do ecrã ou o
+   separador fica escondido e, ao voltar, continua de onde estava (tempo acumulado, dt limitado a 50 ms).
+   Não corre com reduced motion (fica tudo parado). Para afinar: speed, zoom e amp em cfg. */
 function driftBlobs(hero) {
   var blobs = hero.querySelectorAll(".blob"), spectrum = hero.querySelector(".spectrum");
-  if (reducedMotion || !blobs.length || !blobs[0].animate || !("IntersectionObserver" in window)) return;
-  var onScreen = true, running = [];
-  function rand(min, max) { return min + Math.random() * (max - min); }
-  function point() {
-    var r = hero.getBoundingClientRect();
-    return { x: rand(-0.35, 0.35) * r.width, y: rand(-0.35, 0.35) * r.height, s: rand(0.85, 1.25), o: rand(0.75, 1) };
-  }
-  function curve(a, b, base) {
-    var c = point(), frames = [];
-    for (var k = 0; k <= 8; k++) {
-      var t = k / 8, u = 1 - t;
-      var x = u * u * a.x + 2 * u * t * c.x + t * t * b.x, y = u * u * a.y + 2 * u * t * c.y + t * t * b.y;
-      frames.push({
-        transform: "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0) scale(" + (a.s + (b.s - a.s) * t).toFixed(3) + ")",
-        opacity: (base * (a.o + (b.o - a.o) * t)).toFixed(3)
-      });
-    }
-    return frames;
-  }
-  function live() { return onScreen && !document.hidden; }
-  Array.prototype.forEach.call(blobs, function (blob, i) {
-    var base = parseFloat(getComputedStyle(blob).opacity) || 0.5;
-    var from = { x: 0, y: 0, s: 1, o: 1 };
-    (function leg() {
-      var to = point();
-      var anim = blob.animate(curve(from, to, base), { duration: rand(25000, 40000), easing: "ease-in-out", fill: "forwards" });
-      if (running[i]) running[i].cancel();
-      running[i] = anim;
-      if (!live()) anim.pause();
-      anim.onfinish = function () { from = to; leg(); };
-    })();
+  if (reducedMotion || !blobs.length || !("IntersectionObserver" in window)) return;
+
+  var cfg = { speed: 1, amp: 0.42, zoom: 0.28 };
+  var TAU = Math.PI * 2;
+  function R(a, b) { return a + Math.random() * (b - a); }
+
+  var params = Array.prototype.map.call(blobs, function (blob, i) {
+    return {
+      base: parseFloat(getComputedStyle(blob).opacity) || 0.5,   /* teto = opacidade do CSS */
+      px: [R(11, 15), R(6.5, 9.5)], py: [R(12, 17), R(7, 10)],   /* períodos em s (desencontrados) */
+      fx: [R(0, TAU), R(0, TAU)],   fy: [R(0, TAU), R(0, TAU)],
+      ps: R(8, 12), fs: (i / blobs.length) * TAU,                 /* fases do zoom espalhadas */
+      ps2: R(17, 23), fs2: R(0, TAU)
+    };
   });
-  if (spectrum) {
-    running.push(spectrum.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], { duration: 90000, iterations: Infinity }));
+
+  var t = R(0, 60), last = 0, raf = 0, onScreen = true;          /* t inicial aleatório: cada visita começa diferente */
+
+  function frame(now) {
+    var dt = last ? Math.min(now - last, 50) : 16; last = now;
+    t += dt / 1000 * cfg.speed;
+    var r = hero.getBoundingClientRect();
+    Array.prototype.forEach.call(blobs, function (el, i) {
+      var p = params[i];
+      var x = cfg.amp * r.width  * (0.65 * Math.sin(TAU * t / p.px[0] + p.fx[0]) + 0.35 * Math.sin(TAU * t / p.px[1] + p.fx[1]));
+      var y = cfg.amp * r.height * (0.65 * Math.sin(TAU * t / p.py[0] + p.fy[0]) + 0.35 * Math.sin(TAU * t / p.py[1] + p.fy[1]));
+      var z = 0.75 * Math.sin(TAU * t / p.ps + p.fs) + 0.25 * Math.sin(TAU * t / p.ps2 + p.fs2); /* -1..1 */
+      el.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0) scale(" + (1 + cfg.zoom * z).toFixed(4) + ")";
+      el.style.opacity = (p.base * (0.8 + 0.2 * (z + 1) / 2)).toFixed(3);
+    });
+    if (spectrum) {
+      var sz = 1 + 0.12 * Math.sin(TAU * t / 14) + 0.05 * Math.sin(TAU * t / 6.3 + 1.3);
+      spectrum.style.transform = "rotate(" + (360 * t / 30).toFixed(2) + "deg) scale(" + sz.toFixed(4) + ")";
+    }
+    raf = requestAnimationFrame(frame);
   }
-  function sync() { running.forEach(function (a) { if (live()) a.play(); else a.pause(); }); }
-  new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; sync(); }).observe(hero);
+
+  function sync() {
+    var live = onScreen && !document.hidden;
+    if (live && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    else if (!live && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; sync(); }).observe(hero);
   document.addEventListener("visibilitychange", sync);
+  sync();
 }
 
 /* Cartões de projeto (#63): o cartão não mexe, só a ilustração. Com .is-playing no cartão, o site.css anima as
