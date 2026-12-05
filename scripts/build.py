@@ -8,7 +8,8 @@ Corre com: python3 scripts/build.py
 
 Cada página é uma cabeça (hero ou page) seguida de secções. Cada secção tem um "type"
 (cards, ticks, projects, steps, services, split, facts, ficha, features, stats, prose, text, cta) e,
-se tiver "label", leva uma etiqueta numerada (01), (02)… pela ordem em que aparece.
+se tiver "label", leva uma etiqueta numerada (01), (02)… pela ordem em que aparece. Uma secção com
+"hidden": true fica nos conteúdos mas não sai no HTML nem conta para a numeração.
 
 As imagens são <picture> com AVIF e WebP (#34): larguras e sizes em src/images/images.json, proporção
 da imagem-mestre em src/images/, ficheiros gerados por scripts/images.py. O alt vem dos conteúdos.
@@ -38,11 +39,12 @@ ROUTES = {
     "termos": ("/termos/", "/en/terms/"),
     "cookies": ("/cookies/", "/en/cookies/"),
     "get-it-vac": ("/produtos/get-it-vac/", "/en/products/get-it-vac/"),
+    "obidos": ("/produtos/obidos/", "/en/products/obidos/"),
 }
 
 NAV = ["servicos", "produtos", "sobre", "contacto"]
 # Subpáginas: o item do menu da secção-mãe fica marcado com aria-current="true".
-PARENT = {"get-it-vac": "produtos"}
+PARENT = {"get-it-vac": "produtos", "obidos": "produtos"}
 COMPLAINTS_URL = "https://www.livroreclamacoes.pt/Inicio/"
 EMAIL = "hello@thr33.xyz"
 
@@ -429,7 +431,8 @@ def main_html(page, project_items=()):
     blocks = [page_head(page["head"])]
     if "marquee" in page:
         blocks.append(marquee(page["marquee"]))
-    blocks += [section_html(s, counter, project_items) for s in page["sections"]]
+    # "hidden": true guarda uma secção nos conteúdos sem a publicar (Óbidos: os Resultados esperam por números).
+    blocks += [section_html(s, counter, project_items) for s in page["sections"] if not s.get("hidden")]
     return "\n\n".join(blocks)
 
 

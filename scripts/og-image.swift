@@ -1,5 +1,5 @@
 // Gera as imagens de partilha (Open Graph), 1200x630: public/assets/og-image.png (site) e
-// public/assets/og-get-it-vac.png (caso de estudo, #53).
+// public/assets/og-get-it-vac.png (caso de estudo, #53) e public/assets/og-obidos.png (caso de estudo, #70).
 // Corre com: swift scripts/og-image.swift
 import AppKit
 import CoreText
@@ -86,3 +86,6 @@ render(badgeText: "INTERACTIVE TECHNOLOGY STUDIO", title: "Thr33 Labs",
 // Caso de estudo (#53). O #54 pode trocar por uma imagem com o ecrã do jogo.
 render(badgeText: "CASE STUDY · THR33 LABS", title: "Get It Vac",
        line: "A robot vacuum that controls a ", accentText: "game.", to: "og-get-it-vac.png")
+// Caso de estudo Óbidos — Guia da Vila (#70)
+render(badgeText: "CASE STUDY · THR33 LABS", title: "Óbidos",
+       line: "A 3D flight over the village, by ", accentText: "Navego.", to: "og-obidos.png")

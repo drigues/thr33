@@ -47,6 +47,33 @@
       }
     },
     {
+      "id": "revez3d",
+      "name": "Revez3D",
+      "text": "Shared SketchUp projects, one person at a time. Client folders synced across Macs and an extension that reserves each file for whoever is editing it.",
+      "image": {
+        "art": "revez3d",
+        "alt": "Revez3D illustration: the same client folder on two Macs, a SketchUp file in use by Rita since 14:30, and the file-in-use warning in Ana's SketchUp."
+      },
+      "link": {
+        "text": "Visit revez3d.thr33.xyz",
+        "href": "https://revez3d.thr33.xyz/",
+        "external": true
+      }
+    },
+    {
+      "id": "obidos",
+      "name": "Óbidos — Guia da Vila",
+      "text": "A 3D flight over the village, from the Porta da Vila to the Castle, with 25 points of interest in Portuguese and English.",
+      "image": {
+        "art": "obidos",
+        "alt": "Óbidos — Guia da Vila illustration: the village in profile, with the walls from the Porta da Vila to the Castle, the 3D flight route and the points of interest."
+      },
+      "link": {
+        "text": "Read the case study",
+        "href": "/en/products/obidos/"
+      }
+    },
+    {
       "id": "get-it-vac",
       "name": "Get It Vac",
       "text": "An arcade game controlled by an internet-connected mini robot vacuum, with phone multiplayer.",
@@ -896,6 +923,159 @@
           "id": "talk",
           "h2": "Want a game for your event?",
           "text": "We build custom games for events, activations and campaigns. Tell us the idea and the timeline, and we will reply with next steps.",
+          "actions": [
+            {
+              "text": "Contact Thr33 Labs",
+              "href": "/en/contact/",
+              "style": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    "obidos": {
+      "title": "Óbidos — Guia da Vila · Case study · Thr33 Labs",
+      "description": "A Thr33 Labs case study: a free web guide to Óbidos, in Portuguese and English, with a 3D flight from the Porta da Vila to the Castle and 25 points of interest.",
+      "og_image": "/assets/og-obidos.png",
+      "og_image_alt": "Óbidos — Guia da Vila, a case study by Thr33 Labs, interactive technology studio",
+      "head": {
+        "kind": "page",
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "items": [
+            {
+              "text": "Projects",
+              "href": "/en/products/"
+            }
+          ],
+          "current": "Óbidos — Guia da Vila"
+        },
+        "h1": "Óbidos — Guia da Vila",
+        "eyebrow": "Case study · Navego · Unofficial guide",
+        "lead": "A free web guide to the village of Óbidos, in Portuguese and English, with a 3D flight over the walls, from the Porta da Vila to the Castle, and 25 points of interest with photos and practical information.",
+        "image": {
+          "name": "obidos/hero",
+          "alt": "Screenshot of the guide on a computer: the list of 25 points on the left and the 3D flight over Óbidos on the right, with numbered points and the Google Maps logo."
+        },
+        "image_actions": [
+          {
+            "text": "Open the guide",
+            "href": "https://obidos.navego.pt/",
+            "style": "primary",
+            "external": true
+          }
+        ]
+      },
+      "sections": [
+        {
+          "type": "ticks",
+          "id": "challenge",
+          "label": "Challenge",
+          "h2": "The challenge",
+          "items": [
+            "Show visitors the village from above, without asking them to install an app before they arrive.",
+            "Bring together 25 points of interest in walking order, with the essentials for each one, in Portuguese and English.",
+            "Be easy to use with one hand, on a phone, while walking around the village.",
+            "Ask for no accounts and collect no data from visitors."
+          ]
+        },
+        {
+          "type": "features",
+          "id": "what-we-built",
+          "label": "Build",
+          "h2": "What we built",
+          "items": [
+            {
+              "title": "The 3D flight",
+              "text": "A flight over the walls in 4 stretches, from the Porta da Vila to the Castle. Each point along the way opens its own page. The flight uses Google Maps.",
+              "images": [
+                {
+                  "name": "obidos/voo",
+                  "alt": "Screenshot of the 3D flight: the village from above, with the Castle in the distance, the numbered points and the Rua Direita → Praça de Santa Maria stretch."
+                }
+              ]
+            },
+            {
+              "title": "The 25 points",
+              "text": "Churches, museums, monuments, bookshops and squares, in walking order. Each page has photos and practical information."
+            },
+            {
+              "title": "Map, Points and Useful info",
+              "text": "The map with the flight, the list of points with search and filters by type, and useful information for the visit."
+            },
+            {
+              "title": "Made for the phone",
+              "text": "The guide adapts to the phone screen and can be added to the home screen, like an app.",
+              "images": [
+                {
+                  "name": "obidos/telemovel-voo",
+                  "alt": "Screenshot of the guide on a phone during the 3D flight, on the stretch from the Porta da Vila to Rua Direita."
+                },
+                {
+                  "name": "obidos/telemovel-pontos",
+                  "alt": "Screenshot of the guide on a phone at the end of the flight, with the numbered points over the village and the 3D flight button."
+                }
+              ]
+            },
+            {
+              "title": "The native app",
+              "text": "The Óbidos — Guia da Vila app, by Navego, is on its way to the App Store and Google Play."
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "id": "technology",
+          "label": "Stack",
+          "h2": "Technology",
+          "items": [
+            {
+              "term": "App",
+              "value": "Expo and React Native, on the web"
+            },
+            {
+              "term": "3D flight",
+              "value": "Google Maps"
+            },
+            {
+              "term": "On the phone",
+              "value": "Installable web app (PWA)"
+            },
+            {
+              "term": "Languages",
+              "value": "Portuguese and English"
+            },
+            {
+              "term": "Data",
+              "value": "No accounts and no data collection"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "hidden": true,
+          "id": "results",
+          "label": "Results",
+          "h2": "Results",
+          "text": "TO BE FILLED IN",
+          "items": []
+        },
+        {
+          "type": "ticks",
+          "id": "learnings",
+          "label": "Learnings",
+          "h2": "What we learned",
+          "items": [
+            "Seeing the village from above before walking it helps people understand the route.",
+            "A web version, with nothing to install, reaches visitors on the day itself.",
+            "Telling people before connecting to Google is part of the design, not a footnote."
+          ]
+        },
+        {
+          "type": "cta",
+          "id": "talk",
+          "h2": "Want a guide for your town or museum?",
+          "text": "We build guides and interactive experiences for towns, museums and cultural venues. Tell us the idea and the timeline, and we will reply with next steps.",
           "actions": [
             {
               "text": "Contact Thr33 Labs",
