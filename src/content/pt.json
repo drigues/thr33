@@ -47,6 +47,33 @@
       }
     },
     {
+      "id": "revez3d",
+      "name": "Revez3D",
+      "text": "Projetos SketchUp partilhados, à vez. Pastas de cliente sincronizadas entre Macs e uma extensão que reserva cada ficheiro a quem o está a editar.",
+      "image": {
+        "art": "revez3d",
+        "alt": "Ilustração do Revez3D: a mesma pasta de cliente em dois Macs, um ficheiro SketchUp «Com a Rita · 14:30» e o aviso de ficheiro em uso no SketchUp da Ana."
+      },
+      "link": {
+        "text": "Visitar revez3d.thr33.xyz",
+        "href": "https://revez3d.thr33.xyz/",
+        "external": true
+      }
+    },
+    {
+      "id": "obidos",
+      "name": "Óbidos — Guia da Vila",
+      "text": "Voo 3D sobre a vila, da Porta ao Castelo, com 25 pontos de interesse em português e inglês.",
+      "image": {
+        "art": "obidos",
+        "alt": "Ilustração do Óbidos — Guia da Vila: a vila de perfil, com a muralha da Porta da Vila ao Castelo, a rota do voo 3D e os pontos de interesse."
+      },
+      "link": {
+        "text": "Ler o caso de estudo",
+        "href": "/produtos/obidos/"
+      }
+    },
+    {
       "id": "get-it-vac",
       "name": "Get It Vac",
       "text": "Um jogo arcade comandado por um mini robô aspirador ligado à internet, com multijogador no telemóvel.",
@@ -896,6 +923,159 @@
           "id": "falar",
           "h2": "Quer um jogo para o seu evento?",
           "text": "Fazemos jogos à medida para eventos, ativações e campanhas. Conte-nos a ideia e o prazo, e respondemos com os próximos passos.",
+          "actions": [
+            {
+              "text": "Contactar a Thr33 Labs",
+              "href": "/contacto/",
+              "style": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    "obidos": {
+      "title": "Óbidos — Guia da Vila · Caso de estudo · Thr33 Labs",
+      "description": "Caso de estudo da Thr33 Labs: um guia web gratuito de Óbidos, em português e inglês, com um voo 3D da Porta da Vila ao Castelo e 25 pontos de interesse.",
+      "og_image": "/assets/og-obidos.png",
+      "og_image_alt": "Óbidos — Guia da Vila, caso de estudo da Thr33 Labs, estúdio de tecnologia interativa",
+      "head": {
+        "kind": "page",
+        "breadcrumb": {
+          "label": "Caminho",
+          "items": [
+            {
+              "text": "Projetos",
+              "href": "/produtos/"
+            }
+          ],
+          "current": "Óbidos — Guia da Vila"
+        },
+        "h1": "Óbidos — Guia da Vila",
+        "eyebrow": "Caso de estudo · Navego · Guia não oficial",
+        "lead": "Um guia web gratuito da vila de Óbidos, em português e inglês, com um voo 3D sobre as muralhas, da Porta da Vila ao Castelo, e 25 pontos de interesse com fotos e informação prática.",
+        "image": {
+          "name": "obidos/hero",
+          "alt": "Captura do guia no computador: a lista dos 25 pontos à esquerda e o voo 3D sobre Óbidos à direita, com os pontos numerados e o logótipo do Google Maps."
+        },
+        "image_actions": [
+          {
+            "text": "Abrir o guia",
+            "href": "https://obidos.navego.pt/",
+            "style": "primary",
+            "external": true
+          }
+        ]
+      },
+      "sections": [
+        {
+          "type": "ticks",
+          "id": "desafio",
+          "label": "Desafio",
+          "h2": "O desafio",
+          "items": [
+            "Mostrar a vila do alto a quem a visita, sem pedir que instale uma aplicação antes de chegar.",
+            "Juntar 25 pontos de interesse pela ordem do percurso, com o essencial de cada um, em português e inglês.",
+            "Ser fácil de usar com uma mão, no telemóvel, a andar pela vila.",
+            "Não pedir contas nem recolher dados de quem visita."
+          ]
+        },
+        {
+          "type": "features",
+          "id": "construimos",
+          "label": "Construção",
+          "h2": "O que construímos",
+          "items": [
+            {
+              "title": "O voo 3D",
+              "text": "Um voo sobre as muralhas em 4 troços, da Porta da Vila ao Castelo. Cada ponto no caminho abre a sua ficha. O voo usa o Google Maps.",
+              "images": [
+                {
+                  "name": "obidos/voo",
+                  "alt": "Captura do voo 3D: a vila vista do alto, com o Castelo ao fundo, os pontos numerados e o troço Rua Direita → Praça de Santa Maria."
+                }
+              ]
+            },
+            {
+              "title": "Os 25 pontos",
+              "text": "Igrejas, museus, monumentos, livrarias e praças, pela ordem do percurso. Cada ficha tem fotos e informação prática."
+            },
+            {
+              "title": "Mapa, Pontos e Info útil",
+              "text": "O mapa com o voo, a lista dos pontos com pesquisa e filtros por tipo, e a informação útil para a visita."
+            },
+            {
+              "title": "Feito para o telemóvel",
+              "text": "O guia adapta-se ao ecrã do telemóvel e pode ser adicionado ao ecrã inicial, como uma aplicação.",
+              "images": [
+                {
+                  "name": "obidos/telemovel-voo",
+                  "alt": "Captura do guia no telemóvel durante o voo 3D, no troço da Porta da Vila à Rua Direita."
+                },
+                {
+                  "name": "obidos/telemovel-pontos",
+                  "alt": "Captura do guia no telemóvel no fim do voo, com os pontos numerados sobre a vila e o botão Voo 3D."
+                }
+              ]
+            },
+            {
+              "title": "A app nativa",
+              "text": "A app «Óbidos — Guia da Vila», da Navego, segue para a App Store e o Google Play."
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "id": "tecnologia",
+          "label": "Stack",
+          "h2": "Tecnologia",
+          "items": [
+            {
+              "term": "Aplicação",
+              "value": "Expo e React Native, na web"
+            },
+            {
+              "term": "Voo 3D",
+              "value": "Google Maps"
+            },
+            {
+              "term": "No telemóvel",
+              "value": "Aplicação web instalável (PWA)"
+            },
+            {
+              "term": "Línguas",
+              "value": "Português e inglês"
+            },
+            {
+              "term": "Dados",
+              "value": "Sem contas nem recolha de dados"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "hidden": true,
+          "id": "resultados",
+          "label": "Resultados",
+          "h2": "Resultados",
+          "text": "POR PREENCHER",
+          "items": []
+        },
+        {
+          "type": "ticks",
+          "id": "aprendemos",
+          "label": "Aprendizagens",
+          "h2": "O que aprendemos",
+          "items": [
+            "Ver a vila do alto antes de a percorrer ajuda a perceber o caminho.",
+            "Uma versão web, sem instalação, chega a quem visita no próprio dia.",
+            "Avisar antes de ligar ao Google faz parte do desenho, não é uma nota de rodapé."
+          ]
+        },
+        {
+          "type": "cta",
+          "id": "falar",
+          "h2": "Quer um guia para a sua vila ou museu?",
+          "text": "Fazemos guias e experiências interativas para vilas, museus e espaços culturais. Conte-nos a ideia e o prazo, e respondemos com os próximos passos.",
           "actions": [
             {
               "text": "Contactar a Thr33 Labs",

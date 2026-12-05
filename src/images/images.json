@@ -24,5 +24,21 @@
     "pixel_grid": 240,
     "widths": [240, 480],
     "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
+  },
+  "obidos/hero": {
+    "widths": [640, 1040, 2080],
+    "sizes": "(min-width: 68rem) 65rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/voo": {
+    "widths": [496, 744, 992],
+    "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/telemovel-voo": {
+    "widths": [240, 360, 480],
+    "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
+  },
+  "obidos/telemovel-pontos": {
+    "widths": [240, 360, 480],
+    "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
   }
 }

@@ -28,6 +28,7 @@ PAGES = [
     ("/termos/", "/en/terms/"),
     ("/cookies/", "/en/cookies/"),
     ("/produtos/get-it-vac/", "/en/products/get-it-vac/"),
+    ("/produtos/obidos/", "/en/products/obidos/"),
 ]
 
 # 2026-12-01: rodapé reduzido por decisão do titular (firma, sede abreviada e NIPC). O tipo, a morada completa e
@@ -79,7 +80,8 @@ HOME_LABELS = {"pt-PT": ["Serviços", "Projetos", "Processo", "Sobre"], "en": ["
 HOME_ICONS = {"service": 3, "step": 3}
 SERVICES_PAGE_ICONS = 3
 # Cores por secção (#31): Projetos veste Tinta e o CTA final veste Telha.
-SCENES = {"/": ["ink", "telha"], "/servicos/": ["telha"], "/produtos/": ["ink"], "/produtos/get-it-vac/": ["telha"]}
+SCENES = {"/": ["ink", "telha"], "/servicos/": ["telha"], "/produtos/": ["ink"], "/produtos/get-it-vac/": ["telha"],
+          "/produtos/obidos/": ["telha"]}
 # CTA final e rodapé (#32): "Vamos falar?" em tamanho de hero, email grande e rodapé em duas linhas.
 CTA_TITLE = {"pt-PT": "Vamos falar?", "en": "Shall we talk?"}
 EMAIL = "hello@thr33.xyz"
@@ -486,7 +488,7 @@ def check_scenes(check, url, p):
     base = url.replace("/en", "", 1) if url.startswith("/en/") else url
     base = {"/about/": "/sobre/", "/services/": "/servicos/", "/products/": "/produtos/", "/contact/": "/contacto/",
             "/privacy/": "/privacidade/", "/terms/": "/termos/",
-            "/products/get-it-vac/": "/produtos/get-it-vac/"}.get(base, base)
+            "/products/get-it-vac/": "/produtos/get-it-vac/", "/products/obidos/": "/produtos/obidos/"}.get(base, base)
     expected = SCENES.get(base, [])
     check([sc for sc, _ in p.scenes] == expected, f"{url}: cenas {[sc for sc, _ in p.scenes]}, esperado {expected}")
     for scene, classes in p.scenes:
@@ -503,7 +505,8 @@ def check_cta(check, url, html, lang, has_cta):
         return
     cta = m.group(1)
     title = re.search(r'<h2 class="cta-title"[^>]*>(.*?)</h2>', cta, re.S)
-    want = GET_IT_VAC_BUTTONS[lang][1] if url in GET_IT_VAC.values() else CTA_TITLE[lang]
+    want = (GET_IT_VAC_BUTTONS[lang][1] if url in GET_IT_VAC.values()
+            else OBIDOS_CTA[lang] if url in OBIDOS.values() else CTA_TITLE[lang])
     check(title is not None and title.group(1).strip() == want,
           f"{url}: o CTA final deve ter <h2 class=\"cta-title\">{want}</h2>")
     check(title is not None and "data-cta-scale" in title.group(0), f"{url}: o título do CTA precisa de data-cta-scale")
@@ -1019,12 +1022,19 @@ GET_IT_VAC_RESULTS = {"pt-PT": "resultados", "en": "results"}
 GET_IT_VAC_RETIRED = re.compile(r"ESP32|Laravel 12|\bForge\b|Hetzner|placeholder|O nosso papel|Our role|Feito em|Built in", re.I)
 GET_IT_VAC_MCU = {"pt-PT": "microcontroladores", "en": "microcontrollers"}
 # Cartões de projeto (#59): um só componente, igual no Início e em Projetos, com ilustração SVG do site.
-PROJECT_CARDS = [("vizia", "https://vizia.thr33.xyz", True), ("get-it-vac", None, False)]
+# #68: Vizia, Revez3D, Óbidos e Get It Vac, por esta ordem. (nome, link externo ou None, caso de estudo PT/EN)
+PROJECT_CARDS = [("vizia", "https://vizia.thr33.xyz", None),
+                 ("revez3d", "https://revez3d.thr33.xyz/", None),
+                 ("obidos", None, {"pt-PT": "/produtos/obidos/", "en": "/en/products/obidos/"}),
+                 ("get-it-vac", None, {"pt-PT": "/produtos/get-it-vac/", "en": "/en/products/get-it-vac/"})]
+PROJECT_NAMES = ["Vizia - Arquitetura em AR", "Revez3D", "Óbidos — Guia da Vila", "Get It Vac"]
 # #63: a ilustração vai inline no cartão (SVG com role="img"), com as peças em grupos para animar.
 CARD_ART = BASE / "src" / "art" / "cartoes"
 CARD_PIECES = {
     "vizia": ["art-sala", "art-sombra", "art-sofa", "art-candeeiro", "art-planta", "art-cantos"],
     "get-it-vac": ["art-casario", "art-estrelas", "art-estrela", "art-vac", "art-personagem"],
+    "revez3d": ["art-janelas", "art-sinc", "art-estado", "art-aviso", "art-marca"],
+    "obidos": ["art-paisagem", "art-vila", "art-rota", "art-aviao", "art-ponto"],
 }
 CARD_ANIM_MAX = 1.2  # segundos: animações curtas, uma vez
 GET_IT_VAC_OG = "/assets/og-get-it-vac.png"
@@ -1110,7 +1120,7 @@ def check_get_it_vac(check, url, html, lang, page):
         check(GET_IT_VAC_TAG in re.sub(r"<[^>]+>", "", main), f"{url}: falta a etiqueta '{GET_IT_VAC_TAG}'")
         check(other in main, f"{url}: a etiqueta precisa de {other}")
     if url in (products, home):
-        check_project_cards(check, url, main, case)
+        check_project_cards(check, url, main, lang)
     if url != case:
         return
     play, event = GET_IT_VAC_BUTTONS[lang]
@@ -1153,19 +1163,65 @@ def card_shape(card):
     return re.findall(r"<(\w+)(?:[^>]*?\sclass=\"([^\"]*)\")?", card)
 
 
-def check_project_cards(check, url, main, case):
+# #69: página de caso Óbidos — Guia da Vila. Mesma estrutura do Get It Vac; os Resultados ficam escondidos até
+# haver números; sem promessas do que ainda não está publicado; capturas do voo 3D com o Google Maps.
+OBIDOS = {"pt-PT": "/produtos/obidos/", "en": "/en/products/obidos/"}
+OBIDOS_GUIDE = "https://obidos.navego.pt/"
+OBIDOS_BUTTON = {"pt-PT": "Abrir o guia", "en": "Open the guide"}
+OBIDOS_LABELS = {"pt-PT": ["Desafio", "Construção", "Stack", "Aprendizagens"], "en": ["Challenge", "Build", "Stack", "Learnings"]}
+OBIDOS_OG = "/assets/og-obidos.png"
+OBIDOS_CTA = {"pt-PT": "Quer um guia para a sua vila ou museu?", "en": "Want a guide for your town or museum?"}
+# Ainda não publicado (AR, áudio-guia, comércio), a foto do topo do guia (CC BY-SA) e números inventados.
+OBIDOS_OUT = re.compile(r"realidade aumentada|augmented reality|\bAR\b|áudio|audio|comércio|commerce|loja|\bshop\b|"
+                        r"Diego Delso|CC BY-SA|POR PREENCHER|TO BE FILLED", re.I)
+
+
+def check_obidos(check, url, html, lang, page):
+    if url != OBIDOS[lang]:
+        return
+    main = html[html.index("<main"):html.index("</main>")]
+    products = PRODUCTS[lang]
+    button = OBIDOS_BUTTON[lang]
+    head = re.search(r'<section class="page-head">(.*?)</section>', main, re.S)
+    check(head is not None and re.search(rf'</figure>\s*<div class="actions">\s*<a class="btn btn-primary" '
+                                         rf'href="{re.escape(OBIDOS_GUIDE)}" target="_blank" rel="noopener noreferrer">'
+                                         rf'{button}</a>\s*</div>\s*</div>', head.group(1)),
+          f"{url}: na cabeça, o botão '{button}' para {OBIDOS_GUIDE}, logo a seguir à imagem principal")
+    check(section_labels(html) == OBIDOS_LABELS[lang], f"{url}: etiquetas {section_labels(html)}, esperado {OBIDOS_LABELS[lang]}")
+    check(re.search(r'id="(?:resultados|results)"', main) is None, f"{url}: os Resultados ficam escondidos até haver números")
+    check(re.search(rf'<a href="{products}"[^>]*aria-current="true"', html), f"{url}: Projetos marcado como secção atual no menu")
+    crumb = re.search(r'<nav class="breadcrumb" aria-label="[^"]+">(.*?)</nav>', main, re.S)
+    check(crumb is not None and f'href="{products}"' in crumb.group(1)
+          and '<li aria-current="page">Óbidos — Guia da Vila</li>' in crumb.group(1),
+          f"{url}: breadcrumb Projetos / Óbidos — Guia da Vila")
+    check(re.search(rf'<section class="band scene-telha".*?href="{CONTACT[lang]}"', main, re.S),
+          f"{url}: o bloco final leva ao contacto ({CONTACT[lang]})")
+    text = " ".join(re.sub(r"<[^>]+>", " ", main).split()) + " " + " ".join(re.findall(r'alt="([^"]*)"', main))
+    m = OBIDOS_OUT.search(text)
+    check(not m, f"{url}: '{m.group(0) if m else ''}' fica de fora da página")
+    check("Google Maps" in text, f"{url}: o voo 3D usa o Google Maps (dito na página)")
+    words = len(re.sub(r"<[^>]+>", " ", main).split())
+    check(300 <= words <= 500, f"{url}: cerca de 400 palavras, tem {words}")
+    check(page.meta.get("og:image") == SITE + OBIDOS_OG, f"{url}: og:image deve ser {OBIDOS_OG}")
+    check(len(re.findall(r"<picture\b", main)) == 4, f"{url}: hero, voo 3D e 2 capturas no telemóvel (4 imagens)")
+    check_pictures(check, url, main, True)
+
+
+def check_project_cards(check, url, main, lang_code):
     cards = re.findall(r'<li class="card card-project">(.*?)</li>\n', main, re.S)
-    check(len(cards) == 2 and VIZIA in cards[0] and "Get It Vac" in cards[1],
-          f"{url}: Vizia e depois Get It Vac, lado a lado em cartões .card-project (sem data-tilt, #63)")
-    if len(cards) != 2:
+    names = [re.search(r'class="product-name">([^<]+)</h3>', c) for c in cards]
+    check([n.group(1) if n else None for n in names] == PROJECT_NAMES,
+          f"{url}: cartões .card-project pela ordem {PROJECT_NAMES} (#68)")
+    if len(cards) != len(PROJECT_CARDS):
         return
     shapes = [card_shape(re.sub(r"<svg\b.*?</svg>", "<svg></svg>", c, flags=re.S)) for c in cards]
-    check(shapes[0] == shapes[1], f"{url}: os dois cartões têm de ser o mesmo componente")
+    check(all(sh == shapes[0] for sh in shapes), f"{url}: os cartões têm de ser todos o mesmo componente")
     lang = "pt" if not url.startswith("/en/") else "en"
     items = {i["id"]: i for i in json.loads(CONTENT[lang].read_text(encoding="utf-8"))["projects"]}
     ids = re.findall(r'\sid="([^"]+)"', main)
     check(len(ids) == len(set(ids)), f"{url}: ids repetidos no <main> ({sorted(i for i in ids if ids.count(i) > 1)[:3]})")
-    for card, (name, external, blank) in zip(cards, PROJECT_CARDS):
+    for card, (name, external, cases) in zip(cards, PROJECT_CARDS):
+        blank, case = external is not None, cases[lang_code] if cases else None
         check("<img" not in card, f"{url}: o cartão {name} já não usa <img> (SVG inline, #63)")
         art = re.search(r'<div class="card-media" data-art><svg class="art art-([\w-]+)"([^>]*)>(.*?)</svg></div>', card, re.S)
         check(art is not None and art.group(1) == name, f"{url}: cartão {name} sem a ilustração inline (svg.art.art-{name})")
@@ -1239,7 +1295,7 @@ def check_art(check):
     check(not (ROOT / "assets" / "img" / "projetos").exists(), "public/assets/img/projetos/ sai: a ilustração vai inline (#63)")
     for name in CARD_PIECES:
         check((CARD_ART / f"{name}.svg").exists(), f"src/art/cartoes/{name}.svg em falta (gerar com scripts/art.py)")
-    for name in images:
+    for name in (n for n, spec in images.items() if spec.get("pixel_art")):  # as capturas (Óbidos) não têm SVG
         svg = BASE / "src" / "images" / f"{name}.svg"
         check(svg.exists() and "placeholder" not in svg.read_text(encoding="utf-8"),
               f"src/images/{name}.svg em falta ou com 'placeholder' (gerar com scripts/art.py)")
@@ -1427,6 +1483,8 @@ def main():
             check_positioning(check, url, raw, lang, url in ("/", "/en/"), url in ("/sobre/", "/en/about/"),
                               url in ("/servicos/", "/en/services/"))
             check_get_it_vac(check, url, raw, lang, p)
+            check_obidos(check, url, raw, lang, p)
+            check("revez3d.thr33.xyz/tutorial" not in raw, f"{url}: o tutorial do Revez3D não entra no site do estúdio")
             pages_raw[url] = raw
             check_page_icons(check, url, p, raw, url in ("/", "/en/"), url in ("/servicos/", "/en/services/"))
             if url in ("/", "/en/"):
