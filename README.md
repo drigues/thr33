@@ -23,6 +23,6 @@ python3 scripts/build.py
 python3 tests/check_site.py
 ```
 
-O `build.py` regenera as páginas, o `sitemap.xml` e o `robots.txt` em `public/`. O `check_site.py` confirma o rodapé legal, as meta tags, o hreflang e os links internos, e garante que o HTML não faz pedidos a terceiros (o GA só existe no `consent.js`, depois do consentimento). Não se faz commit com a verificação a falhar.
+O `build.py` regenera as páginas, o `sitemap.xml` e o `robots.txt` em `public/`. Cada página leva um JSON-LD (`Organization` e `WebSite`; `BreadcrumbList` nas interiores; `CreativeWork` nas páginas de caso) feito com `site.organization` e os dados de cada página nos conteúdos. O LinkedIn do rodapé vem também de `site.organization.social`, e o logo (`public/assets/logo.png`) é o `favicon.svg` a 512×512 (`swift scripts/raster.swift public/favicon.svg public/assets/logo.png 512 512`). O `<lastmod>` de cada URL do sitemap é a data do último commit que mudou a página nos conteúdos (ou as imagens que mostra), lida do git; o que ainda não tem commit conta como hoje, por isso faz-se o build antes de commitar. O `check_site.py` confirma o rodapé legal, as meta tags, o hreflang e os links internos, e garante que o HTML não faz pedidos a terceiros (o GA só existe no `consent.js`, depois do consentimento). Não se faz commit com a verificação a falhar.
 
 A imagem de partilha (`public/assets/og-image.png`) gera-se com `swift scripts/og-image.swift`. A configuração do Forge e do Cloudflare está em [docs/deploy.md](docs/deploy.md).

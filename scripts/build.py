@@ -14,13 +14,19 @@ se tiver "label", leva uma etiqueta numerada (01), (02)… pela ordem em que apa
 As imagens são <picture> com AVIF e WebP (#34): larguras e sizes em src/images/images.json, proporção
 da imagem-mestre em src/images/, ficheiros gerados por scripts/images.py. O alt vem dos conteúdos.
 A pixel art ("pixel_art" no images.json) vai só em WebP sem perdas.
+
+SEO técnico: cada página leva um JSON-LD (Organization, WebSite e, conforme a página, BreadcrumbList e
+CreativeWork) feito com os dados de site.organization e das páginas, e o sitemap.xml leva em cada <url> o
+<lastmod> da última alteração da página no git.
 """
 import hashlib
 import json
 import re
 import struct
+import subprocess
 from datetime import date
-from html import escape
+from functools import lru_cache
+from html import escape, unescape
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -473,6 +479,8 @@ def site_footer(site, lang):
         f"© {date.today().year} Thr33 Labs",
         f'<a href="mailto:{EMAIL}">{EMAIL}</a>',
         '<a href="tel:+351936466845">+351 936 466 845</a>',
+        *(f'<a href="{attr(s["url"])}" target="_blank" rel="noopener noreferrer">{s["name"]}</a>'
+          for s in site["organization"]["social"]),
         f'<a href="{url_for(lang, "privacidade")}">{site["nav"]["privacidade"]}</a>',
         f'<a href="{url_for(lang, "termos")}">{site["nav"]["termos"]}</a>',
         f'<a href="{url_for(lang, "cookies")}">{site["nav"]["cookies"]}</a>',
@@ -507,6 +515,82 @@ def cookie_banner(site, lang):
       <button class="btn btn-primary" type="button" data-consent="granted">{b["accept"]}</button>
     </div>
   </div>'''
+
+
+# ---------------------------------------------------------------- dados estruturados (JSON-LD)
+
+ORG_ID = f"{SITE}/#organization"
+
+
+def plain(text):
+    """Texto dos conteúdos sem HTML (os conteúdos podem ter <br>, <strong>…), para o JSON-LD."""
+    text = re.sub(r"<br\s*/?>", " ", text)
+    return " ".join(unescape(re.sub(r"<[^>]+>", "", text)).split())
+
+
+def organization(site):
+    """A Thr33 Labs como Organization (não LocalBusiness: a sede não recebe público)."""
+    org = site["organization"]
+    address = org["address"]
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": org["name"],
+        "legalName": org["legal_name"],
+        "url": SITE + "/",
+        "logo": SITE + org["logo"],
+        "email": org["email"],
+        "telephone": org["telephone"],
+        "taxID": org["tax_id"],
+        "foundingDate": org["founding_date"],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": address["street"],
+            "postalCode": address["postal_code"],
+            "addressLocality": address["locality"],
+            "addressCountry": address["country"],
+        },
+        "areaServed": [{"@type": a["type"], "name": a["name"]} for a in org["area_served"]],
+        "sameAs": [s["url"] for s in org["social"]],
+    }
+
+
+def website(site, lang):
+    home = SITE + url_for(lang, "inicio")
+    return {"@type": "WebSite", "@id": home + "#website", "name": site["organization"]["name"], "url": home,
+            "inLanguage": site["html_lang"], "publisher": {"@id": ORG_ID}}
+
+
+def breadcrumb_list(site, lang, name, page):
+    """Início › Secção › Página. A secção-mãe só existe nas subpáginas (PARENT)."""
+    trail = [(site["nav"]["inicio"], url_for(lang, "inicio"))]
+    if name in PARENT:
+        trail.append((site["nav"][PARENT[name]], url_for(lang, PARENT[name])))
+    current = page["head"]["breadcrumb"]["current"] if "breadcrumb" in page["head"] else site["nav"][name]
+    trail.append((current, url_for(lang, name)))
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": plain(text), "item": SITE + url}
+        for n, (text, url) in enumerate(trail, 1)]}
+
+
+def creative_work(site, lang, name, page):
+    """Página de caso: o projeto como CreativeWork, com a imagem de partilha e a Thr33 Labs como autora."""
+    url = SITE + url_for(lang, name)
+    return {"@type": "CreativeWork", "@id": url + "#work", "name": plain(page["head"]["h1"]),
+            "description": plain(page["description"]), "url": url, "inLanguage": site["html_lang"],
+            "image": SITE + page["og_image"], "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}}
+
+
+def json_ld(site, lang, name=None, page=None):
+    """Um só <script type="application/ld+json"> com @graph. É um bloco de dados: a CSP não o bloqueia."""
+    graph = [organization(site), website(site, lang)]
+    if name and name != "inicio":
+        graph.append(breadcrumb_list(site, lang, name, page))
+    if name in PARENT:
+        graph.append(creative_work(site, lang, name, page))
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    data = data.replace("</", "<\\/")  # nunca fecha o <script> antes do tempo
+    return '  <script type="application/ld+json">\n' + data + "\n  </script>"
 
 
 def head_meta(site, other_site, page, url, pt_url, en_url):
@@ -570,7 +654,7 @@ def render(lang, name, layout, content):
     html = fill(layout, {
         "html_lang": site["html_lang"],
         "title": escape(page["title"], quote=False),
-        "head_meta": head_meta(site, other, page, url, pt_url, en_url),
+        "head_meta": head_meta(site, other, page, url, pt_url, en_url) + "\n" + json_ld(site, lang, name, page),
         "skip": site["skip"],
         "header": site_header(site, lang, name, url_for(other_lang, name), other["html_lang"]),
         "main": main_html(page, content[lang]["projects"]),
@@ -592,7 +676,7 @@ def render_404(layout, content):
     html = fill(layout, {
         "html_lang": site["html_lang"],
         "title": escape(nf["title"], quote=False),
-        "head_meta": '  <meta name="robots" content="noindex">',
+        "head_meta": '  <meta name="robots" content="noindex">\n' + json_ld(site, "pt"),
         "skip": site["skip"],
         "header": site_header(site, "pt", None, "/en/", en["site"]["html_lang"]),
         "main": page_head(nf["head"]) + "\n\n" + en_band,
@@ -602,13 +686,78 @@ def render_404(layout, content):
     (OUT / "404.html").write_text(html, encoding="utf-8")
 
 
-def write_sitemap():
+# ---------------------------------------------------------------- <lastmod> do sitemap
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=BASE, capture_output=True, text=True, check=True).stdout
+
+
+def dirty(path):
+    """O ficheiro tem alterações por commitar (o build corre antes do commit)."""
+    return bool(git("status", "--porcelain", "--", path).strip())
+
+
+def page_sources(content, lang, name):
+    """O que é desta página nos conteúdos (a página e, se mostrar cartões de projeto, a lista "projects") e os
+    ficheiros das imagens que mostra. O cabeçalho, o rodapé e o layout são de todas as páginas e não contam."""
+    page = content[lang]["pages"][name]
+    shows_projects = any(s["type"] == "projects" for s in page["sections"])
+    data = {"page": page, "projects": content[lang]["projects"] if shows_projects else None}
+    raw = json.dumps(page)
+    files = sorted({f"src/images/{n}.png" for n in re.findall(r'"name": "([^"]+)"', raw) if n in IMAGES})
+    if shows_projects:
+        files += [f"src/art/cartoes/{p['image']['art']}.svg" for p in content[lang]["projects"]]
+    return data, files
+
+
+@lru_cache(maxsize=None)
+def content_history(path):
+    """[(data do commit, conteúdos nesse commit)] do mais recente para o mais antigo."""
+    history = []
+    for line in git("log", "--format=%H %cs", "--", path).splitlines():
+        sha, day = line.split()
+        try:
+            history.append((day, json.loads(git("show", f"{sha}:{path}"))))
+        except (subprocess.CalledProcessError, ValueError):
+            break
+    return history
+
+
+def content_lastmod(lang, name, current):
+    """Data do commit mais recente que mudou esta parte do src/content/<lang>.json.
+
+    Compara só a parte da página, não o ficheiro inteiro: mudar uma página não muda o lastmod das outras.
+    Se a parte da página ainda não está igual no último commit (build antes do commit), a data é hoje."""
+    newest = None
+    for day, old in content_history(f"src/content/{lang}.json"):
+        pages = old.get("pages") if isinstance(old, dict) else None
+        old_data = {"page": (pages or {}).get(name),
+                    "projects": old.get("projects") if current["projects"] is not None else None}
+        if old_data != current:
+            break  # este commit tinha outra versão: a alteração é do commit seguinte (newest)
+        newest = day
+    return newest or date.today().isoformat()
+
+
+def file_lastmod(path):
+    if dirty(path):
+        return date.today().isoformat()
+    return git("log", "-1", "--format=%cs", "--", path).strip() or date.today().isoformat()
+
+
+def lastmod(content, lang, name):
+    data, files = page_sources(content, lang, name)
+    return max([content_lastmod(lang, name, data)] + [file_lastmod(f) for f in files])
+
+
+def write_sitemap(content):
     entries = []
-    for pt_url, en_url in ROUTES.values():
-        for url in (pt_url, en_url):
+    for name, (pt_url, en_url) in ROUTES.items():
+        for lang, url in (("pt", pt_url), ("en", en_url)):
             entries.append(
                 "  <url>\n"
                 f"    <loc>{SITE}{url}</loc>\n"
+                f"    <lastmod>{lastmod(content, lang, name)}</lastmod>\n"
                 f'    <xhtml:link rel="alternate" hreflang="pt-PT" href="{SITE}{pt_url}"/>\n'
                 f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_url}"/>\n'
                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{pt_url}"/>\n'
@@ -629,7 +778,7 @@ def main():
     write_icons()  # antes das páginas: a versão do icons.svg no HTML vem do sprite novo
     urls = [render(lang, name, layout, content) for lang in ("pt", "en") for name in ROUTES]
     render_404(layout, content)
-    write_sitemap()
+    write_sitemap(content)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"{len(urls)} páginas e a 404 geradas em public/")
 

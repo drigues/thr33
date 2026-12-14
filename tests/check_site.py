@@ -530,7 +530,7 @@ def check_footer(check, url, html, lang):
         return
     check(footer.index('class="footer-line"') < footer.index('class="legal"'), f"{url}: a linha 1 vem antes da linha legal")
     hrefs = re.findall(r'href="([^"]+)"', line1.group(1))
-    expected = [f"mailto:{EMAIL}", PHONE_HREF] + FOOTER_LINE1[lang] + [COMPLAINTS_URL]
+    expected = [f"mailto:{EMAIL}", PHONE_HREF, LINKEDIN] + FOOTER_LINE1[lang] + [COMPLAINTS_URL]
     check(hrefs == expected, f"{url}: linha 1 do rodapé com {hrefs}, esperado {expected}")
     check(f"© {date.today().year} Thr33 Labs" in line1.group(1), f"{url}: linha 1 sem '© {date.today().year} Thr33 Labs'")
     check(len(re.findall(r'href="', footer)) == len(expected), f"{url}: o rodapé só leva as ligações da linha 1")
@@ -897,7 +897,9 @@ def check_positioning(check, url, html, lang, is_home, is_about, is_services):
     text = page_text(html)
     m = RETIRED_COPY.search(text)
     check(not m, f"{url}: copy antiga '{m.group(0) if m else ''}' (#52)")
-    check("linkedin" not in html.lower(), f"{url}: sem LinkedIn (#52)")
+    # 2026-12-14: o LinkedIn da empresa volta, mas só no rodapé e no JSON-LD (sameAs); o conteúdo continua sem ele (#52).
+    main = html[html.find("<main"):html.find("</main>")]
+    check("linkedin" not in main.lower(), f"{url}: sem LinkedIn no conteúdo (#52)")
     alt = re.search(r'<meta property="og:image:alt" content="([^"]*)"', html)
     check(alt is not None and POSITIONING[lang] in alt.group(1).lower(),
           f"{url}: og:image:alt sem '{POSITIONING[lang]}'")
@@ -1399,6 +1401,130 @@ def check_privacy_links(check, pages_raw):
               f"{privacy}: o Get It Vac tem de estar em 'Outros sites'")
 
 
+# SEO técnico (2026-12-14): dados estruturados JSON-LD em todas as páginas, só com tipos do schema.org que a
+# Google lê. Um único <script type="application/ld+json"> com @graph: Organization e WebSite em todas,
+# BreadcrumbList nas interiores e CreativeWork nas páginas de caso. Os dados vêm de src/content/<pt|en>.json.
+JSON_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+ORG_ID = f"{SITE}/#organization"
+LINKEDIN = "https://www.linkedin.com/company/thr33-xyz/"
+LOGO_MIN = 112  # a Google pede um logo com pelo menos 112×112 px
+HOME = {"pt-PT": "/", "en": "/en/"}
+CASE_PAGES = {"/produtos/get-it-vac/", "/en/products/get-it-vac/", "/produtos/obidos/", "/en/products/obidos/"}
+PRODUCTS = {"pt-PT": "/produtos/", "en": "/en/products/"}
+# A sede, como está na Ficha: o JSON-LD não pode dizer outra coisa.
+ADDRESS = {"streetAddress": "Beco da Serra, 2, Sobral da Lagoa", "postalCode": "2510-651",
+           "addressLocality": "Óbidos", "addressCountry": "PT"}
+SITE_START = date(2026, 1, 1)  # nenhuma página é anterior à constituição da empresa
+
+
+def json_ld_nodes(check, url, html):
+    """Lê o único bloco JSON-LD da página e devolve os nós do @graph por @type (ou {} se falhar)."""
+    blocks = JSON_LD.findall(html)
+    check(len(blocks) == 1, f"{url}: deve ter exatamente um JSON-LD, tem {len(blocks)}")
+    if len(blocks) != 1:
+        return {}
+    try:
+        data = json.loads(blocks[0])
+    except ValueError as e:
+        check(False, f"{url}: JSON-LD inválido ({e})")
+        return {}
+    check(data.get("@context") == "https://schema.org", f"{url}: JSON-LD sem @context https://schema.org")
+    graph = data.get("@graph", [data])
+    nodes = {}
+    for node in graph:
+        nodes.setdefault(node.get("@type"), []).append(node)
+    return nodes
+
+
+def png_size(path):
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def check_json_ld(check, url, html, lang, interior):
+    nodes = json_ld_nodes(check, url, html)
+    if not nodes:
+        return
+    orgs = nodes.get("Organization", [])
+    check(len(orgs) == 1, f"{url}: JSON-LD deve ter uma Organization, tem {len(orgs)}")
+    if orgs:
+        org = orgs[0]
+        check(org.get("@id") == ORG_ID, f"{url}: Organization com @id {org.get('@id')}, esperado {ORG_ID}")
+        check(org.get("name") == "Thr33 Labs", f"{url}: Organization sem name 'Thr33 Labs'")
+        check(org.get("url") == SITE + "/", f"{url}: Organization com url {org.get('url')}, esperado {SITE}/")
+        logo = org.get("logo")
+        logo = logo.get("url") if isinstance(logo, dict) else logo
+        check(isinstance(logo, str) and logo.startswith(SITE + "/"), f"{url}: Organization sem logo em {SITE}")
+        if isinstance(logo, str) and logo.startswith(SITE + "/"):
+            f = file_for(logo[len(SITE):])
+            size = png_size(f) if f.exists() else None
+            check(size is not None and min(size) >= LOGO_MIN,
+                  f"{url}: o logo ({logo}) tem de ser um PNG com pelo menos {LOGO_MIN}×{LOGO_MIN} px")
+        check(org.get("email") == EMAIL, f"{url}: Organization sem email {EMAIL}")
+        check(org.get("telephone") == PHONE_HREF[len("tel:"):], f"{url}: Organization sem telefone")
+        address = org.get("address") or {}
+        check(address.get("@type") == "PostalAddress" and all(address.get(k) == v for k, v in ADDRESS.items()),
+              f"{url}: Organization com morada {address}, esperado {ADDRESS}")
+        areas = {(a.get("@type"), a.get("name")) for a in org.get("areaServed", []) if isinstance(a, dict)}
+        check({t for t, _ in areas} == {"Country", "Continent"} and ("Country", "Portugal") in areas,
+              f"{url}: areaServed deve ser Portugal (Country) e Europa (Continent), é {areas}")
+        check(org.get("sameAs") == [LINKEDIN], f"{url}: sameAs deve ser [{LINKEDIN}], é {org.get('sameAs')}")
+    sites = nodes.get("WebSite", [])
+    check(len(sites) == 1, f"{url}: JSON-LD deve ter um WebSite, tem {len(sites)}")
+    if sites:
+        check(sites[0].get("inLanguage") == lang, f"{url}: WebSite com inLanguage {sites[0].get('inLanguage')}, esperado {lang}")
+        check(sites[0].get("url") == SITE + HOME[lang], f"{url}: WebSite com url {sites[0].get('url')}")
+        check(sites[0].get("publisher") == {"@id": ORG_ID}, f"{url}: WebSite sem publisher {ORG_ID}")
+
+    crumbs = nodes.get("BreadcrumbList", [])
+    check(len(crumbs) == (1 if interior else 0),
+          f"{url}: {'falta a' if interior else 'não leva'} BreadcrumbList ({len(crumbs)})")
+    if interior and crumbs:
+        items = crumbs[0].get("itemListElement", [])
+        check([i.get("position") for i in items] == list(range(1, len(items) + 1)) and
+              all(i.get("@type") == "ListItem" and i.get("name") for i in items),
+              f"{url}: BreadcrumbList com posições ou nomes inválidos")
+        paths = [i.get("item") for i in items]
+        expected = [SITE + HOME[lang]] + ([SITE + PRODUCTS[lang]] if url in CASE_PAGES else []) + [SITE + url]
+        check(paths == expected, f"{url}: BreadcrumbList {paths}, esperado {expected}")
+
+    works = nodes.get("CreativeWork", [])
+    check(len(works) == (1 if url in CASE_PAGES else 0),
+          f"{url}: {'falta o' if url in CASE_PAGES else 'não leva'} CreativeWork ({len(works)})")
+    if url in CASE_PAGES and works:
+        w = works[0]
+        check(w.get("name") and w.get("description") and "<" not in w["name"] + w["description"],
+              f"{url}: CreativeWork sem name ou description em texto simples")
+        check(w.get("url") == SITE + url, f"{url}: CreativeWork com url {w.get('url')}")
+        check(w.get("inLanguage") == lang, f"{url}: CreativeWork com inLanguage {w.get('inLanguage')}")
+        image = w.get("image", "")
+        check(isinstance(image, str) and image.startswith(SITE + "/") and file_for(image[len(SITE):]).exists(),
+              f"{url}: CreativeWork sem imagem do site ({image})")
+        check(w.get("author") == {"@id": ORG_ID}, f"{url}: CreativeWork sem autor {ORG_ID}")
+
+
+def check_sitemap_lastmod(check, xml):
+    """Cada <url> do sitemap leva <lastmod> com a data AAAA-MM-DD da última alteração da página."""
+    urls = re.findall(r"<url>(.*?)</url>", xml, re.S)
+    check(len(urls) == 2 * len(PAGES), f"sitemap.xml: {len(urls)} <url>, esperado {2 * len(PAGES)}")
+    for block in urls:
+        loc = re.search(r"<loc>(.*?)</loc>", block)
+        where = loc.group(1) if loc else block[:40]
+        mods = re.findall(r"<lastmod>(.*?)</lastmod>", block)
+        check(len(mods) == 1, f"sitemap.xml: {where} deve ter um <lastmod>, tem {len(mods)}")
+        if len(mods) != 1:
+            continue
+        ok = re.fullmatch(r"\d{4}-\d{2}-\d{2}", mods[0]) is not None
+        if ok:
+            try:
+                ok = SITE_START <= date.fromisoformat(mods[0]) <= date.today()
+            except ValueError:
+                ok = False
+        check(ok, f"sitemap.xml: {where} com <lastmod> inválido ({mods[0]})")
+
+
 def main():
     errors = []
 
@@ -1484,6 +1610,7 @@ def main():
                               url in ("/servicos/", "/en/services/"))
             check_get_it_vac(check, url, raw, lang, p)
             check_obidos(check, url, raw, lang, p)
+            check_json_ld(check, url, raw, lang, url not in HOME.values())
             check("revez3d.thr33.xyz/tutorial" not in raw, f"{url}: o tutorial do Revez3D não entra no site do estúdio")
             pages_raw[url] = raw
             check_page_icons(check, url, p, raw, url in ("/", "/en/"), url in ("/servicos/", "/en/services/"))
@@ -1533,7 +1660,10 @@ def main():
         check(sheets[:2] == ["/assets/css/tokens.css", "/assets/site.css"],
               f"404.html: tokens.css tem de vir antes do site.css ({sheets})")
         check_header(check, "404.html", p)
-        check_footer(check, "404.html", f404.read_text(encoding="utf-8"), "pt-PT")
+        raw404 = f404.read_text(encoding="utf-8")
+        check_footer(check, "404.html", raw404, "pt-PT")
+        nodes = json_ld_nodes(check, "404.html", raw404)
+        check(set(nodes) == {"Organization", "WebSite"}, f"404.html: JSON-LD só com Organization e WebSite, tem {set(nodes)}")
         pages["/404.html"] = p
 
     # Links internos e externos em todas as páginas
@@ -1570,8 +1700,9 @@ def main():
         for host in ("fonts.googleapis.com", "fonts.gstatic.com", "googletagmanager", "google-analytics", "facebook.net"):
             check(host not in html, f"{f.relative_to(ROOT)}: pedido a terceiros ({host})")
         check(GA_ID.split("-", 1)[1] not in html, f"{f.relative_to(ROOT)}: o ID do GA não aparece no HTML, só no {CONSENT_JS}")
-        # A CSP em docs/deploy.md não permite estilos nem scripts inline.
-        for pattern in (r"\sstyle=", r"<style", r"<script(?![^>]*\bsrc=)", r"\son[a-z]+="):
+        # A CSP em docs/deploy.md não permite estilos nem scripts inline. O JSON-LD é um bloco de dados que o
+        # browser não executa, por isso a CSP não se lhe aplica.
+        for pattern in (r"\sstyle=", r"<style", r'<script(?![^>]*\b(?:src=|type="application/ld\+json"))', r"\son[a-z]+="):
             check(not re.search(pattern, html), f"{f.relative_to(ROOT)}: inline proibido pela CSP ({pattern})")
 
     # robots.txt e sitemap.xml
@@ -1584,6 +1715,7 @@ def main():
         for pt, en in PAGES:
             for url in (pt, en):
                 check(f"<loc>{SITE}{url}</loc>" in xml, f"sitemap.xml sem {url}")
+        check_sitemap_lastmod(check, xml)
 
     if errors:
         print(f"✗ {len(errors)} problema(s):")
