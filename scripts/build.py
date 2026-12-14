@@ -539,6 +539,7 @@ def organization(site):
         "legalName": org["legal_name"],
         "url": SITE + "/",
         "logo": SITE + org["logo"],
+        "image": SITE + org["logo"],  # a Google lê-a também como Local business (tem morada), que pede image
         "email": org["email"],
         "telephone": org["telephone"],
         "taxID": org["tax_id"],
