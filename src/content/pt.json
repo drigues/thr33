@@ -94,7 +94,7 @@
     {
       "id": "obidos",
       "name": "Óbidos — Guia da Vila",
-      "text": "Voo 3D sobre a vila, da Porta ao Castelo, com 25 pontos de interesse em português e inglês.",
+      "text": "Voo 3D sobre a vila, 23 pontos e cinco personagens que contam a história, em português e inglês.",
       "image": {
         "art": "obidos",
         "alt": "Ilustração do Óbidos — Guia da Vila: a vila de perfil, com a muralha da Porta da Vila ao Castelo, a rota do voo 3D e os pontos de interesse."
@@ -966,7 +966,7 @@
     },
     "obidos": {
       "title": "Óbidos — Guia da Vila · Caso de estudo · Thr33 Labs",
-      "description": "Caso de estudo da Thr33 Labs: um guia web gratuito de Óbidos, em português e inglês, com um voo 3D da Porta da Vila ao Castelo e 25 pontos de interesse.",
+      "description": "Caso de estudo da Thr33 Labs: o guia gratuito de Óbidos para iPhone, Android e web, com um voo 3D, 23 pontos e cinco personagens que contam a história da vila.",
       "og_image": "/assets/og-obidos.png",
       "og_image_alt": "Óbidos — Guia da Vila, caso de estudo da Thr33 Labs, estúdio de tecnologia interativa",
       "head": {
@@ -983,10 +983,10 @@
         },
         "h1": "Óbidos — Guia da Vila",
         "eyebrow": "Caso de estudo · Navego · Guia não oficial",
-        "lead": "Um guia web gratuito da vila de Óbidos, em português e inglês, com um voo 3D sobre as muralhas, da Porta da Vila ao Castelo, e 25 pontos de interesse com fotos e informação prática.",
+        "lead": "Um guia gratuito da vila de Óbidos para iPhone, Android e web, em português e inglês: um voo 3D sobre as muralhas, 23 pontos pela ordem do percurso e cinco personagens que contam a história de cada lugar.",
         "image": {
-          "name": "obidos/hero",
-          "alt": "Captura do guia no computador: a lista dos 25 pontos à esquerda e o voo 3D sobre Óbidos à direita, com os pontos numerados e o logótipo do Google Maps."
+          "name": "obidos/lojas-pt",
+          "alt": "Os seis ecrãs da versão 1.1 na App Store: Óbidos vista do céu; «Ouvir» e recuar no tempo; o cartão do ponto; os 23 pontos pela ordem do percurso; a ficha com quem conta a história; e tudo para preparar a visita."
         },
         "image_actions": [
           {
@@ -1004,10 +1004,10 @@
           "label": "Desafio",
           "h2": "O desafio",
           "items": [
-            "Mostrar a vila do alto a quem a visita, sem pedir que instale uma aplicação antes de chegar.",
-            "Juntar 25 pontos de interesse pela ordem do percurso, com o essencial de cada um, em português e inglês.",
-            "Ser fácil de usar com uma mão, no telemóvel, a andar pela vila.",
-            "Não pedir contas nem recolher dados de quem visita."
+            "Mostrar a vila do alto a quem a visita, antes de começar a subir.",
+            "Juntar 23 pontos de interesse pela ordem do percurso, com o essencial de cada um, em português e inglês.",
+            "Contar a história de cada lugar a quem anda pela vila, sem placas novas nem visitas marcadas.",
+            "Ser fácil de usar com uma mão e não pedir contas nem recolher dados de quem visita."
           ]
         },
         {
@@ -1018,39 +1018,323 @@
           "items": [
             {
               "title": "O voo 3D",
-              "text": "Um voo sobre as muralhas em 4 troços, da Porta da Vila ao Castelo. Cada ponto no caminho abre a sua ficha. O voo usa o Google Maps.",
+              "text": "Um voo sobre as muralhas, da Porta da Vila ao Castelo, com os pontos numerados. Tocar num número abre o cartão do ponto e, daí, a ficha. O voo usa o Google Maps.",
               "images": [
                 {
-                  "name": "obidos/voo",
-                  "alt": "Captura do voo 3D: a vila vista do alto, com o Castelo ao fundo, os pontos numerados e o troço Rua Direita → Praça de Santa Maria."
+                  "name": "obidos/recorte-voo-pt",
+                  "alt": "Recorte do voo 3D na app: o Castelo visto do alto, com o pino 21, a Igreja de Santa Maria com o pino 20 e as vinhas à volta da muralha."
                 }
               ]
             },
             {
-              "title": "Os 25 pontos",
-              "text": "Igrejas, museus, monumentos, livrarias e praças, pela ordem do percurso. Cada ficha tem fotos e informação prática."
-            },
-            {
-              "title": "Mapa, Pontos e Info útil",
-              "text": "O mapa com o voo, a lista dos pontos com pesquisa e filtros por tipo, e a informação útil para a visita."
-            },
-            {
-              "title": "Feito para o telemóvel",
-              "text": "O guia adapta-se ao ecrã do telemóvel e pode ser adicionado ao ecrã inicial, como uma aplicação.",
+              "title": "Os 23 pontos e as fichas",
+              "text": "Igrejas, museus, monumentos, livrarias e praças, pela ordem do percurso, com pesquisa e filtros. Cada ficha tem fotos com o autor e a licença, «Como chegar» e quem conta a história do lugar.",
               "images": [
                 {
-                  "name": "obidos/telemovel-voo",
-                  "alt": "Captura do guia no telemóvel durante o voo 3D, no troço da Porta da Vila à Rua Direita."
+                  "name": "obidos/recorte-ficha-pt",
+                  "alt": "Recorte da ficha do Castelo de Óbidos na app: o número 21, a época romana, «Ver no voo», «Como chegar» e D. Afonso Henriques em «Quem te conta»."
+                }
+              ]
+            },
+            {
+              "title": "Info útil",
+              "text": "Posto de turismo, WC, estacionamento e como chegar de carro, autocarro ou comboio, à mão durante a visita.",
+              "images": [
+                {
+                  "name": "obidos/recorte-info-pt",
+                  "alt": "Recorte da Info útil na app: o título «Para preparar a visita» e o cartão da Óbidos Vila Natal, até 3 de janeiro de 2027, com o botão «Ver horários e bilhetes»."
+                }
+              ]
+            },
+            {
+              "title": "Na web, no iPhone e no Android",
+              "text": "A mesma app serve a web, sem instalação, e as versões nativas para iPhone e Android, já na App Store e no Google Play. A versão 1.1 traz a narração.",
+              "stores": [
+                {
+                  "href": "https://apps.apple.com/pt/app/id6842543941",
+                  "badge": "/assets/img/lojas/app-store-pt.svg",
+                  "alt": "Descarregar na App Store",
+                  "width": 120,
+                  "height": 40
                 },
                 {
-                  "name": "obidos/telemovel-pontos",
-                  "alt": "Captura do guia no telemóvel no fim do voo, com os pontos numerados sobre a vila e o botão Voo 3D."
+                  "href": "https://play.google.com/store/apps/details?id=pt.navego.obidos&hl=pt_PT",
+                  "badge": "/assets/img/lojas/google-play-pt.png",
+                  "alt": "Obter no Google Play",
+                  "width": 646,
+                  "height": 192
                 }
+              ],
+              "stores_note": "Apple e o logótipo da Apple são marcas da Apple Inc. Google Play e o logótipo do Google Play são marcas da Google LLC."
+            }
+          ]
+        },
+        {
+          "type": "narracao",
+          "id": "narracao",
+          "label": "Narração",
+          "h2": "Ouvir e recuar no tempo",
+          "text": "Na versão 1.1, cinco personagens da história de Óbidos contam 18 histórias. Cada frase tem legenda e, enquanto a voz conta, a imagem passa da foto de hoje a reconstituições de como era. Ouça três, como na app.",
+          "ui": {
+            "choose": "Escolher a narração",
+            "play": "Ouvir",
+            "pause": "Pausa",
+            "back": "Recuar 10 segundos",
+            "forward": "Avançar 10 segundos",
+            "seek": "Posição na narração",
+            "transcript": "Transcrição",
+            "now": "A contar",
+            "ai_badge": "IA",
+            "ai_image": "Reconstituição gerada com IA",
+            "photo": "Foto de hoje",
+            "ai_voice": "Voz e personagem geradas com IA; os factos vêm das fontes de cada ponto."
+          },
+          "items": [
+            {
+              "id": "narracao-castelo",
+              "narrator": "D. Afonso Henriques",
+              "era": "séc. XII",
+              "place": "Castelo de Óbidos",
+              "portrait": {
+                "name": "obidos/narracao/retrato-afonso-henriques",
+                "alt": "Retrato de D. Afonso Henriques, gerado com IA."
+              },
+              "audio": "obidos/n18-castelo.mp3",
+              "duration": 39.58,
+              "images": [
+                {
+                  "key": "N18-1",
+                  "name": "obidos/narracao/n18-1",
+                  "alt": "Foto de hoje: o Castelo de Óbidos, com as torres e as muralhas de pedra.",
+                  "author": "P. Hughes",
+                  "licence": "CC BY 4.0",
+                  "link": "https://commons.wikimedia.org/wiki/File:Obidos_-_Castelo_de_%C3%93bidos.jpg"
+                },
+                {
+                  "key": "N18-2",
+                  "name": "obidos/narracao/n18-2",
+                  "alt": "Reconstituição: cavaleiros portugueses de cota de malha nas muralhas da fortaleza, ao nascer do sol de inverno de 1148.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "11 jan. 1148"
+                },
+                {
+                  "key": "N18-3",
+                  "name": "obidos/narracao/n18-3",
+                  "alt": "Reconstituição: o paço manuelino dentro do castelo, com janelas lavradas e as armas reais, e o alcaide no pátio.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "séc. XVI"
+                }
+              ],
+              "lines": [
+                [
+                  0,
+                  3.68,
+                  "Chegaste ao fim do caminho e ao princípio da história.",
+                  "N18-1"
+                ],
+                [
+                  3.68,
+                  6.68,
+                  "Diz-se que este castelo começou com os romanos.",
+                  "N18-2"
+                ],
+                [
+                  6.68,
+                  12.34,
+                  "Foi depois uma fortaleza árabe e, desde 1148, é português.",
+                  null
+                ],
+                [
+                  12.34,
+                  20.56,
+                  "Mais tarde, no tempo do rei D. Manuel, o alcaide mandou erguer aqui um paço, com janelas manuelinas e as armas reais à entrada.",
+                  "N18-3"
+                ],
+                [
+                  20.56,
+                  25.2,
+                  "O terramoto de 1755 deixou-o muito danificado,",
+                  null
+                ],
+                [
+                  25.2,
+                  33.44,
+                  "mas no século XX renasceu: em 1951 abriu como a primeira pousada do Estado num edifício histórico.",
+                  "N18-1"
+                ],
+                [
+                  33.44,
+                  35.82,
+                  "Obrigado por teres feito o caminho comigo.",
+                  null
+                ],
+                [
+                  35.82,
+                  39.58,
+                  "Se tiveres carro, há ainda um santuário barroco à saída da vila.",
+                  null
+                ]
               ]
             },
             {
-              "title": "A app nativa",
-              "text": "A app «Óbidos — Guia da Vila», da Navego, segue para a App Store e o Google Play."
+              "id": "narracao-santa-maria",
+              "narrator": "Rainha D. Leonor",
+              "era": "séc. XV",
+              "place": "Igreja de Santa Maria",
+              "portrait": {
+                "name": "obidos/narracao/retrato-rainha-leonor",
+                "alt": "Retrato da Rainha D. Leonor, gerado com IA."
+              },
+              "audio": "obidos/n07-igreja-santa-maria.mp3",
+              "duration": 38.22,
+              "images": [
+                {
+                  "key": "N07-1",
+                  "name": "obidos/narracao/n07-1",
+                  "alt": "Foto de hoje: a fachada branca da Igreja de Santa Maria, na praça.",
+                  "author": "Alexkom000",
+                  "licence": "CC BY 4.0",
+                  "link": "https://commons.wikimedia.org/wiki/File:2025-09-21_%C3%93bidos,_Igreja_de_Santa_Maria.jpg"
+                },
+                {
+                  "key": "N07-2",
+                  "name": "obidos/narracao/n07-2",
+                  "alt": "Reconstituição: um bispo abençoa a entrada da antiga mesquita, com o rei e cavaleiros ajoelhados, pouco depois de 1148.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "1148"
+                },
+                {
+                  "key": "N07-3",
+                  "name": "obidos/narracao/n07-3",
+                  "alt": "Reconstituição: o casamento de 1441, com o infante D. Afonso e D. Isabel, ainda crianças, de mão dada diante do altar.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "1441"
+                }
+              ],
+              "lines": [
+                [
+                  0,
+                  5.52,
+                  "Esta é a igreja matriz de Óbidos, dedicada a Nossa Senhora da Assunção.",
+                  "N07-1"
+                ],
+                [
+                  5.52,
+                  11.86,
+                  "Antes foi mesquita, e D. Afonso Henriques consagrou-a pouco depois de 1148.",
+                  "N07-2"
+                ],
+                [
+                  11.86,
+                  24.06,
+                  "Aqui casou, em 1441, o infante D. Afonso, que viria a ser o rei D. Afonso V: ele tinha 10 anos e a noiva, D. Isabel, apenas 8.",
+                  "N07-3"
+                ],
+                [
+                  24.06,
+                  26.92,
+                  "No fim do século XV, mandei reformá-la.",
+                  null
+                ],
+                [
+                  26.92,
+                  34.28,
+                  "Mais tarde foi reconstruída, a nave foi forrada de azulejos, e guarda um retábulo de Josefa d'Óbidos.",
+                  "N07-1"
+                ],
+                [
+                  34.28,
+                  38.22,
+                  "À saída, repara no pelourinho: tem lá uma marca minha.",
+                  null
+                ]
+              ]
+            },
+            {
+              "id": "narracao-padrao",
+              "narrator": "Livreiro",
+              "era": "hoje",
+              "place": "Padrão Camoniano",
+              "portrait": {
+                "name": "obidos/narracao/retrato-livreiro",
+                "alt": "Retrato do Livreiro, gerado com IA."
+              },
+              "audio": "obidos/n03-padrao-camoniano.mp3",
+              "duration": 31.82,
+              "images": [
+                {
+                  "key": "N03-1",
+                  "name": "obidos/narracao/n03-1",
+                  "alt": "Foto de hoje: o Padrão Camoniano, uma coluna de pedra com inscrições, à entrada da Rua Direita.",
+                  "author": "José Luis Filpo Cabana",
+                  "licence": "CC BY 3.0",
+                  "link": "https://commons.wikimedia.org/wiki/File:Monumento_a_Cam%C3%B5es,_%C3%93bidos.jpg"
+                },
+                {
+                  "key": "N03-2",
+                  "name": "obidos/narracao/n03-2",
+                  "alt": "Reconstituição: a inauguração do padrão em 1932, com gente vestida à época, bandeiras e uma banda.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "1932"
+                },
+                {
+                  "key": "N03-3",
+                  "name": "obidos/narracao/n03-3",
+                  "alt": "Reconstituição: a Rua Direita na Idade Média, a subir entre casas caiadas até ao castelo.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "Idade Média"
+                }
+              ],
+              "lines": [
+                [
+                  0,
+                  2.7,
+                  "Este monumento é para um poeta.",
+                  "N03-1"
+                ],
+                [
+                  2.7,
+                  10.48,
+                  "Luís de Camões, n'Os Lusíadas, lembrou Óbidos entre as conquistas de D. Afonso Henriques: está no Canto III.",
+                  "N03-2"
+                ],
+                [
+                  10.48,
+                  17.62,
+                  "Em 1932, a vila agradeceu-lhe com este padrão, desenhado pelo arquiteto Raul Lino.",
+                  "N03-1"
+                ],
+                [
+                  17.62,
+                  23.54,
+                  "Faz sentido começar a Rua Direita com um poeta, numa vila que hoje é Cidade da Literatura.",
+                  null
+                ],
+                [
+                  23.54,
+                  26.5,
+                  "À tua frente começa a Rua Direita.",
+                  "N03-3"
+                ],
+                [
+                  26.5,
+                  31.82,
+                  "O nome não quer dizer que seja reta: quer dizer que é o caminho mais direto até ao castelo.",
+                  null
+                ]
+              ]
             }
           ]
         },
@@ -1062,15 +1346,19 @@
           "items": [
             {
               "term": "Aplicação",
-              "value": "Expo e React Native, na web"
+              "value": "Expo e React Native: iPhone, Android e web"
             },
             {
               "term": "Voo 3D",
               "value": "Google Maps"
             },
             {
-              "term": "No telemóvel",
-              "value": "Aplicação web instalável (PWA)"
+              "term": "Narração",
+              "value": "Vozes sintéticas originais (ElevenLabs), com legendas alinhadas à voz"
+            },
+            {
+              "term": "Imagens «como era»",
+              "value": "Reconstituições geradas com IA a partir de texto, revistas uma a uma"
             },
             {
               "term": "Línguas",
@@ -1098,8 +1386,9 @@
           "h2": "O que aprendemos",
           "items": [
             "Ver a vila do alto antes de a percorrer ajuda a perceber o caminho.",
-            "Uma versão web, sem instalação, chega a quem visita no próprio dia.",
-            "Avisar antes de ligar ao Google faz parte do desenho, não é uma nota de rodapé."
+            "Uma voz no próprio lugar conta mais do que um parágrafo: a legenda e a transcrição chegam a quem não pode ouvir.",
+            "Marcar o que é IA junto à imagem e à voz, e não só nos créditos, faz parte do desenho.",
+            "Avisar antes de ligar ao Google também."
           ]
         },
         {

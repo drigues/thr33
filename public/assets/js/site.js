@@ -260,7 +260,71 @@ function magneticButtons() {
   });
 }
 
+/* Leitor da narração (Óbidos v1.1): simula o ecrã «Ouvir» da app. Sem JS fica o <audio> nativo, as imagens e a
+   transcrição. Com JS, os separadores mostram uma narração de cada vez e, enquanto a voz conta, a legenda segue
+   a frase e a imagem muda nas frases com data-img (a transcrição tem os tempos). Nunca toca sozinho. */
+function narrationPlayer(box) {
+  var items = box.querySelectorAll("[data-narracao]"), tabs = box.querySelectorAll(".leitor-tab"), audios = [];
+  function clock(s) { s = Math.round(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function choose(n, focus) {
+    Array.prototype.forEach.call(items, function (item, i) {
+      item.classList.toggle("is-active", i === n);
+      if (i !== n) audios[i].pause();
+      if (tabs[i]) { if (i === n) tabs[i].setAttribute("aria-current", "true"); else tabs[i].removeAttribute("aria-current"); }
+    });
+    if (focus) items[n].querySelector(".leitor-tocar").focus();
+  }
+  Array.prototype.forEach.call(items, function (item, n) {
+    var audio = item.querySelector("audio"), controls = item.querySelector(".leitor-controlos");
+    var bar = item.querySelector(".leitor-barra"), time = item.querySelector(".leitor-tempo");
+    var play = item.querySelector(".leitor-tocar"), before = item.querySelector(".leitor-antes"), now = item.querySelector(".leitor-agora");
+    var figs = item.querySelectorAll(".leitor-img"), lines = item.querySelectorAll("li[data-inicio]");
+    var total = Number(bar.max), current = -1, img = null, imgs = [];
+    audios[n] = audio;
+    Array.prototype.forEach.call(lines, function (li, i) {
+      img = li.getAttribute("data-img") || img; imgs[i] = img;
+      li.tabIndex = 0;
+      function seek() { audio.currentTime = Number(li.getAttribute("data-inicio")); show(audio.currentTime); }
+      li.addEventListener("click", seek);
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seek(); } });
+    });
+    function show(t) {
+      var i = 0;
+      while (i < lines.length - 1 && t >= Number(lines[i + 1].getAttribute("data-inicio"))) i++;
+      bar.value = t; time.textContent = clock(t);
+      bar.setAttribute("aria-valuetext", clock(t) + " / " + clock(total));
+      if (i === current) return;
+      if (lines[current]) { lines[current].classList.remove("is-now"); lines[current].removeAttribute("aria-current"); }
+      current = i;
+      lines[i].classList.add("is-now"); lines[i].setAttribute("aria-current", "true");
+      now.textContent = lines[i].textContent;
+      before.textContent = i ? lines[i - 1].textContent : "";
+      Array.prototype.forEach.call(figs, function (f) { f.classList.toggle("is-on", f.getAttribute("data-img") === imgs[i]); });
+    }
+    function state() {
+      var on = !audio.paused && !audio.ended;
+      item.classList.toggle("is-playing", on);
+      play.setAttribute("aria-label", play.getAttribute(on ? "data-label-pause" : "data-label-play"));
+    }
+    audio.hidden = true; controls.hidden = false;
+    play.addEventListener("click", function () { if (audio.paused) { choose(n); audio.play(); } else audio.pause(); });
+    item.querySelector(".leitor-recuar").addEventListener("click", function () { audio.currentTime = Math.max(audio.currentTime - 10, 0); show(audio.currentTime); });
+    item.querySelector(".leitor-avancar").addEventListener("click", function () { audio.currentTime = Math.min(audio.currentTime + 10, total); show(audio.currentTime); });
+    bar.addEventListener("input", function () { audio.currentTime = Number(bar.value); show(Number(bar.value)); });
+    audio.addEventListener("timeupdate", function () { show(audio.currentTime); });
+    audio.addEventListener("loadedmetadata", function () { if (audio.duration) { total = audio.duration; bar.max = String(total); } });
+    ["play", "pause", "ended"].forEach(function (e) { audio.addEventListener(e, state); });
+    show(0);
+  });
+  Array.prototype.forEach.call(tabs, function (tab, i) {
+    tab.addEventListener("click", function (e) { e.preventDefault(); choose(i, true); });
+  });
+  box.classList.add("is-ready");
+  choose(0);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-leitor]"), narrationPlayer);
   if (!reducedMotion) Array.prototype.forEach.call(document.querySelectorAll("[data-split]"), splitLines);
   revealGroups();
   colourScenes();

@@ -94,7 +94,7 @@
     {
       "id": "obidos",
       "name": "Óbidos — Guia da Vila",
-      "text": "A 3D flight over the village, from the Porta da Vila to the Castle, with 25 points of interest in Portuguese and English.",
+      "text": "3D flight over the village, 23 points and five characters who tell its story, in Portuguese and English.",
       "image": {
         "art": "obidos",
         "alt": "Óbidos — Guia da Vila illustration: the village in profile, with the walls from the Porta da Vila to the Castle, the 3D flight route and the points of interest."
@@ -966,7 +966,7 @@
     },
     "obidos": {
       "title": "Óbidos — Guia da Vila · Case study · Thr33 Labs",
-      "description": "A Thr33 Labs case study: a free web guide to Óbidos, in Portuguese and English, with a 3D flight from the Porta da Vila to the Castle and 25 points of interest.",
+      "description": "A Thr33 Labs case study: the free Óbidos guide for iPhone, Android and the web, with a 3D flight, 23 points and five characters who tell the town's story.",
       "og_image": "/assets/og-obidos.png",
       "og_image_alt": "Óbidos — Guia da Vila, a case study by Thr33 Labs, interactive technology studio",
       "head": {
@@ -983,10 +983,10 @@
         },
         "h1": "Óbidos — Guia da Vila",
         "eyebrow": "Case study · Navego · Unofficial guide",
-        "lead": "A free web guide to the village of Óbidos, in Portuguese and English, with a 3D flight over the walls, from the Porta da Vila to the Castle, and 25 points of interest with photos and practical information.",
+        "lead": "A free guide to the village of Óbidos for iPhone, Android and the web, in Portuguese and English: a 3D flight over the walls, 23 points in walking order and five characters who tell the story of each place.",
         "image": {
-          "name": "obidos/hero",
-          "alt": "Screenshot of the guide on a computer: the list of 25 points on the left and the 3D flight over Óbidos on the right, with numbered points and the Google Maps logo."
+          "name": "obidos/lojas-en",
+          "alt": "The six App Store screens of version 1.1: Óbidos from the sky; tap “Listen” and go back in time; the point card; the 23 points in walking order; the details page with who tells the story; and everything to plan your visit."
         },
         "image_actions": [
           {
@@ -1004,10 +1004,10 @@
           "label": "Challenge",
           "h2": "The challenge",
           "items": [
-            "Show visitors the village from above, without asking them to install an app before they arrive.",
-            "Bring together 25 points of interest in walking order, with the essentials for each one, in Portuguese and English.",
-            "Be easy to use with one hand, on a phone, while walking around the village.",
-            "Ask for no accounts and collect no data from visitors."
+            "Show visitors the village from above, before they start walking up.",
+            "Bring together 23 points of interest in walking order, with the essentials for each one, in Portuguese and English.",
+            "Tell the story of each place to people walking around the village, with no new signs and no booked tours.",
+            "Be easy to use with one hand, and ask for no accounts and collect no data from visitors."
           ]
         },
         {
@@ -1018,39 +1018,323 @@
           "items": [
             {
               "title": "The 3D flight",
-              "text": "A flight over the walls in 4 stretches, from the Porta da Vila to the Castle. Each point along the way opens its own page. The flight uses Google Maps.",
+              "text": "A flight over the walls, from the Porta da Vila to the Castle, with numbered points. Tapping a number opens the point card and, from there, its page. The flight uses Google Maps.",
               "images": [
                 {
-                  "name": "obidos/voo",
-                  "alt": "Screenshot of the 3D flight: the village from above, with the Castle in the distance, the numbered points and the Rua Direita → Praça de Santa Maria stretch."
+                  "name": "obidos/recorte-voo-en",
+                  "alt": "Detail of the 3D flight in the app: the Castle from above, with pin 21, the Church of Santa Maria with pin 20 and the vineyards around the walls."
                 }
               ]
             },
             {
-              "title": "The 25 points",
-              "text": "Churches, museums, monuments, bookshops and squares, in walking order. Each page has photos and practical information."
-            },
-            {
-              "title": "Map, Points and Useful info",
-              "text": "The map with the flight, the list of points with search and filters by type, and useful information for the visit."
-            },
-            {
-              "title": "Made for the phone",
-              "text": "The guide adapts to the phone screen and can be added to the home screen, like an app.",
+              "title": "The 23 points and their pages",
+              "text": "Churches, museums, monuments, bookshops and squares, in walking order, with search and filters. Each page has photos with author and licence, directions and who tells the story of the place.",
               "images": [
                 {
-                  "name": "obidos/telemovel-voo",
-                  "alt": "Screenshot of the guide on a phone during the 3D flight, on the stretch from the Porta da Vila to Rua Direita."
+                  "name": "obidos/recorte-ficha-en",
+                  "alt": "Detail of the Óbidos Castle page in the app: number 21, the Roman era, “Fly there”, “Get directions” and King Afonso Henriques as “Your storyteller”."
+                }
+              ]
+            },
+            {
+              "title": "Useful info",
+              "text": "Tourist office, toilets, parking and how to get there by car, bus or train, at hand during the visit.",
+              "images": [
+                {
+                  "name": "obidos/recorte-info-en",
+                  "alt": "Detail of Useful info in the app: the title “To plan your visit” and the Óbidos Vila Natal card, until 3 January 2027, with the “See times and tickets” button."
+                }
+              ]
+            },
+            {
+              "title": "On the web, iPhone and Android",
+              "text": "The same app powers the web, with nothing to install, and the native versions for iPhone and Android, already on the App Store and Google Play. Version 1.1 brings the narration.",
+              "stores": [
+                {
+                  "href": "https://apps.apple.com/app/id6842543941",
+                  "badge": "/assets/img/lojas/app-store-en.svg",
+                  "alt": "Download on the App Store",
+                  "width": 120,
+                  "height": 40
                 },
                 {
-                  "name": "obidos/telemovel-pontos",
-                  "alt": "Screenshot of the guide on a phone at the end of the flight, with the numbered points over the village and the 3D flight button."
+                  "href": "https://play.google.com/store/apps/details?id=pt.navego.obidos&hl=en",
+                  "badge": "/assets/img/lojas/google-play-en.png",
+                  "alt": "Get it on Google Play",
+                  "width": 564,
+                  "height": 168
                 }
+              ],
+              "stores_note": "Apple and the Apple logo are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
+            }
+          ]
+        },
+        {
+          "type": "narracao",
+          "id": "narration",
+          "label": "Narration",
+          "h2": "Listen and go back in time",
+          "text": "In version 1.1, five characters from the history of Óbidos tell 18 stories. Every sentence has a subtitle and, while the voice speaks, the picture moves from a photo of today to reconstructions of how it was. Listen to three, as in the app.",
+          "ui": {
+            "choose": "Choose a narration",
+            "play": "Listen",
+            "pause": "Pause",
+            "back": "Back 10 seconds",
+            "forward": "Forward 10 seconds",
+            "seek": "Position in the narration",
+            "transcript": "Transcript",
+            "now": "Telling",
+            "ai_badge": "AI",
+            "ai_image": "AI-generated reconstruction",
+            "photo": "Photo today",
+            "ai_voice": "AI-generated voice and character; the facts come from each point's sources."
+          },
+          "items": [
+            {
+              "id": "narration-castle",
+              "narrator": "King Afonso Henriques",
+              "era": "12th century",
+              "place": "Óbidos Castle",
+              "portrait": {
+                "name": "obidos/narracao/retrato-afonso-henriques",
+                "alt": "Portrait of King Afonso Henriques, AI-generated."
+              },
+              "audio": "obidos/n18-castelo-en.mp3",
+              "duration": 39.26,
+              "images": [
+                {
+                  "key": "N18-1",
+                  "name": "obidos/narracao/n18-1",
+                  "alt": "Photo today: Óbidos Castle, with its towers and stone walls.",
+                  "author": "P. Hughes",
+                  "licence": "CC BY 4.0",
+                  "link": "https://commons.wikimedia.org/wiki/File:Obidos_-_Castelo_de_%C3%93bidos.jpg"
+                },
+                {
+                  "key": "N18-2",
+                  "name": "obidos/narracao/n18-2",
+                  "alt": "Reconstruction: Portuguese knights in mail on the fortress walls at a winter sunrise in 1148.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "11 Jan 1148"
+                },
+                {
+                  "key": "N18-3",
+                  "name": "obidos/narracao/n18-3",
+                  "alt": "Reconstruction: the Manueline palace inside the castle, with carved windows and the royal arms, and the alcaide in the courtyard.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "16th century"
+                }
+              ],
+              "lines": [
+                [
+                  0,
+                  3.94,
+                  "You have reached the end of the path, and the beginning of the story.",
+                  "N18-1"
+                ],
+                [
+                  3.94,
+                  6.82,
+                  "It is said that this castle began with the Romans.",
+                  "N18-2"
+                ],
+                [
+                  6.82,
+                  12.44,
+                  "It then became an Arab fortress and, since 1148, it has been Portuguese.",
+                  null
+                ],
+                [
+                  12.44,
+                  21.7,
+                  "Later, in the time of King Manuel, the alcaide, the castle's governor, had a palace built here, with Manueline windows and the royal arms at the entrance.",
+                  "N18-3"
+                ],
+                [
+                  21.7,
+                  25.28,
+                  "The earthquake of 1755 left it badly damaged,",
+                  null
+                ],
+                [
+                  25.28,
+                  33.4,
+                  "but in the 20th century it was reborn: in 1951 it opened as the first state-run pousada in a historic building.",
+                  "N18-1"
+                ],
+                [
+                  33.4,
+                  35.56,
+                  "Thank you for walking this path with me.",
+                  null
+                ],
+                [
+                  35.56,
+                  39.26,
+                  "If you have a car, there is still a Baroque sanctuary on the way out of town.",
+                  null
+                ]
               ]
             },
             {
-              "title": "The native app",
-              "text": "The Óbidos — Guia da Vila app, by Navego, is on its way to the App Store and Google Play."
+              "id": "narration-santa-maria",
+              "narrator": "Queen Leonor",
+              "era": "15th century",
+              "place": "Church of Santa Maria",
+              "portrait": {
+                "name": "obidos/narracao/retrato-rainha-leonor",
+                "alt": "Portrait of Queen Leonor, AI-generated."
+              },
+              "audio": "obidos/n07-igreja-santa-maria-en.mp3",
+              "duration": 36.55,
+              "images": [
+                {
+                  "key": "N07-1",
+                  "name": "obidos/narracao/n07-1",
+                  "alt": "Photo today: the white façade of the Church of Santa Maria, on the square.",
+                  "author": "Alexkom000",
+                  "licence": "CC BY 4.0",
+                  "link": "https://commons.wikimedia.org/wiki/File:2025-09-21_%C3%93bidos,_Igreja_de_Santa_Maria.jpg"
+                },
+                {
+                  "key": "N07-2",
+                  "name": "obidos/narracao/n07-2",
+                  "alt": "Reconstruction: a bishop blesses the entrance of the former mosque, with the king and knights kneeling, shortly after 1148.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "1148"
+                },
+                {
+                  "key": "N07-3",
+                  "name": "obidos/narracao/n07-3",
+                  "alt": "Reconstruction: the 1441 wedding, with Prince Afonso and Isabel, still children, hand in hand before the altar.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "1441"
+                }
+              ],
+              "lines": [
+                [
+                  0,
+                  5.04,
+                  "This is the main church of Óbidos, dedicated to Our Lady of the Assumption.",
+                  "N07-1"
+                ],
+                [
+                  5.04,
+                  10.92,
+                  "It was once a mosque, and Afonso Henriques consecrated it shortly after 1148.",
+                  "N07-2"
+                ],
+                [
+                  10.92,
+                  22.28,
+                  "Here, in 1441, Prince Afonso, who would become King Afonso the Fifth, was married: he was 10 years old and his bride, Isabel, only 8.",
+                  "N07-3"
+                ],
+                [
+                  22.28,
+                  25.82,
+                  "At the end of the 15th century, I had it renovated.",
+                  null
+                ],
+                [
+                  25.82,
+                  32.74,
+                  "Later it was rebuilt, the nave was lined with tiles, and it holds an altarpiece by Josefa d'Óbidos.",
+                  "N07-1"
+                ],
+                [
+                  32.74,
+                  36.55,
+                  "On your way out, look at the pillory: there's a mark of mine on it.",
+                  null
+                ]
+              ]
+            },
+            {
+              "id": "narration-padrao",
+              "narrator": "The bookseller",
+              "era": "today",
+              "place": "Padrão Camoniano",
+              "portrait": {
+                "name": "obidos/narracao/retrato-livreiro",
+                "alt": "Portrait of the bookseller, AI-generated."
+              },
+              "audio": "obidos/n03-padrao-camoniano-en.mp3",
+              "duration": 29.75,
+              "images": [
+                {
+                  "key": "N03-1",
+                  "name": "obidos/narracao/n03-1",
+                  "alt": "Photo today: the Padrão Camoniano, a stone column with inscriptions, at the start of Rua Direita.",
+                  "author": "José Luis Filpo Cabana",
+                  "licence": "CC BY 3.0",
+                  "link": "https://commons.wikimedia.org/wiki/File:Monumento_a_Cam%C3%B5es,_%C3%93bidos.jpg"
+                },
+                {
+                  "key": "N03-2",
+                  "name": "obidos/narracao/n03-2",
+                  "alt": "Reconstruction: the unveiling of the monument in 1932, with people in period dress, flags and a band.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "1932"
+                },
+                {
+                  "key": "N03-3",
+                  "name": "obidos/narracao/n03-3",
+                  "alt": "Reconstruction: Rua Direita in the Middle Ages, climbing between whitewashed houses up to the castle.",
+                  "author": "Navego",
+                  "licence": "CC BY 4.0",
+                  "ai": true,
+                  "era": "Middle Ages"
+                }
+              ],
+              "lines": [
+                [
+                  0,
+                  2.54,
+                  "This monument is for a poet.",
+                  "N03-1"
+                ],
+                [
+                  2.54,
+                  10.1,
+                  "Luís de Camões, in The Lusiads, remembered Óbidos among the conquests of Afonso Henriques: it's in Canto Three.",
+                  "N03-2"
+                ],
+                [
+                  10.1,
+                  16.26,
+                  "In 1932, the town thanked him with this monument, designed by the architect Raul Lino.",
+                  "N03-1"
+                ],
+                [
+                  16.26,
+                  22.06,
+                  "It makes sense to begin Rua Direita with a poet, in a town that is now a City of Literature.",
+                  null
+                ],
+                [
+                  22.06,
+                  24.72,
+                  "Rua Direita begins right in front of you.",
+                  "N03-3"
+                ],
+                [
+                  24.72,
+                  29.75,
+                  "Its name doesn't mean it's straight: it means it's the most direct way up to the castle.",
+                  null
+                ]
+              ]
             }
           ]
         },
@@ -1062,15 +1346,19 @@
           "items": [
             {
               "term": "App",
-              "value": "Expo and React Native, on the web"
+              "value": "Expo and React Native: iPhone, Android and the web"
             },
             {
               "term": "3D flight",
               "value": "Google Maps"
             },
             {
-              "term": "On the phone",
-              "value": "Installable web app (PWA)"
+              "term": "Narration",
+              "value": "Original synthetic voices (ElevenLabs), with subtitles aligned to the voice"
+            },
+            {
+              "term": "“How it was” pictures",
+              "value": "AI-generated reconstructions from text, reviewed one by one"
             },
             {
               "term": "Languages",
@@ -1098,8 +1386,9 @@
           "h2": "What we learned",
           "items": [
             "Seeing the village from above before walking it helps people understand the route.",
-            "A web version, with nothing to install, reaches visitors on the day itself.",
-            "Telling people before connecting to Google is part of the design, not a footnote."
+            "A voice in the place itself says more than a paragraph: subtitles and the transcript reach people who cannot listen.",
+            "Marking what is AI next to the picture and the voice, not only in the credits, is part of the design.",
+            "So is telling people before connecting to Google."
           ]
         },
         {

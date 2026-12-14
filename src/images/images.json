@@ -1,44 +1,207 @@
 {
   "get-it-vac/hero": {
     "pixel_art": true,
-    "widths": [624, 1040, 2080],
+    "widths": [
+      624,
+      1040,
+      2080
+    ],
     "sizes": "(min-width: 68rem) 65rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
   },
   "get-it-vac/comando": {
     "pixel_art": true,
-    "widths": [496, 744, 992],
+    "widths": [
+      496,
+      744,
+      992
+    ],
     "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
   },
   "get-it-vac/multijogador": {
     "pixel_art": true,
-    "widths": [496, 744, 992],
+    "widths": [
+      496,
+      744,
+      992
+    ],
     "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
   },
   "get-it-vac/selfie": {
     "pixel_art": true,
-    "widths": [240, 360, 480],
+    "widths": [
+      240,
+      360,
+      480
+    ],
     "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
   },
   "get-it-vac/cartaz-ar": {
     "pixel_art": true,
     "pixel_grid": 240,
-    "widths": [240, 480],
+    "widths": [
+      240,
+      480
+    ],
     "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
   },
-  "obidos/hero": {
-    "widths": [640, 1040, 2080],
+  "obidos/lojas-pt": {
+    "widths": [
+      640,
+      1040,
+      2080
+    ],
     "sizes": "(min-width: 68rem) 65rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
   },
-  "obidos/voo": {
-    "widths": [496, 744, 992],
+  "obidos/lojas-en": {
+    "widths": [
+      640,
+      1040,
+      2080
+    ],
+    "sizes": "(min-width: 68rem) 65rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/recorte-voo-pt": {
+    "widths": [
+      496,
+      744,
+      992
+    ],
     "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
   },
-  "obidos/telemovel-voo": {
-    "widths": [240, 360, 480],
-    "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
+  "obidos/recorte-voo-en": {
+    "widths": [
+      496,
+      744,
+      992
+    ],
+    "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
   },
-  "obidos/telemovel-pontos": {
-    "widths": [240, 360, 480],
-    "sizes": "(min-width: 68rem) 15rem, (min-width: 52rem) calc(25vw - 2rem), calc(50vw - 1.5rem)"
+  "obidos/recorte-ficha-pt": {
+    "widths": [
+      496,
+      744,
+      992
+    ],
+    "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/recorte-ficha-en": {
+    "widths": [
+      496,
+      744,
+      992
+    ],
+    "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/recorte-info-pt": {
+    "widths": [
+      496,
+      744,
+      992
+    ],
+    "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/recorte-info-en": {
+    "widths": [
+      496,
+      744,
+      992
+    ],
+    "sizes": "(min-width: 68rem) 31rem, (min-width: 52rem) calc(50vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n18-1": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n18-2": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n18-3": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n07-1": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n07-2": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n07-3": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n03-1": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n03-2": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/n03-3": {
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "sizes": "(min-width: 68rem) 42rem, (min-width: 52rem) calc(70vw - 3rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+  },
+  "obidos/narracao/retrato-afonso-henriques": {
+    "widths": [
+      64,
+      96,
+      128
+    ],
+    "sizes": "4rem"
+  },
+  "obidos/narracao/retrato-rainha-leonor": {
+    "widths": [
+      64,
+      96,
+      128
+    ],
+    "sizes": "4rem"
+  },
+  "obidos/narracao/retrato-livreiro": {
+    "widths": [
+      64,
+      96,
+      128
+    ],
+    "sizes": "4rem"
   }
 }
