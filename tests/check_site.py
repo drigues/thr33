@@ -1170,12 +1170,14 @@ def card_shape(card):
 OBIDOS = {"pt-PT": "/produtos/obidos/", "en": "/en/products/obidos/"}
 OBIDOS_GUIDE = "https://obidos.navego.pt/"
 OBIDOS_BUTTON = {"pt-PT": "Abrir o guia", "en": "Open the guide"}
-OBIDOS_LABELS = {"pt-PT": ["Desafio", "Construção", "Stack", "Aprendizagens"], "en": ["Challenge", "Build", "Stack", "Learnings"]}
+OBIDOS_LABELS = {"pt-PT": ["Desafio", "Construção", "Narração", "Stack", "Aprendizagens"],
+                 "en": ["Challenge", "Build", "Narration", "Stack", "Learnings"]}
 OBIDOS_OG = "/assets/og-obidos.png"
 OBIDOS_CTA = {"pt-PT": "Quer um guia para a sua vila ou museu?", "en": "Want a guide for your town or museum?"}
-# Ainda não publicado (AR, áudio-guia, comércio), a foto do topo do guia (CC BY-SA) e números inventados.
-OBIDOS_OUT = re.compile(r"realidade aumentada|augmented reality|\bAR\b|áudio|audio|comércio|commerce|loja|\bshop\b|"
-                        r"Diego Delso|CC BY-SA|POR PREENCHER|TO BE FILLED", re.I)
+# Fora da página: o que não existe (AR, comércio), fotos com share-alike (CC BY-SA), números inventados e os
+# 25 pontos da v1.0 (a v1.1 tem 23). A narração (áudio) entra com a v1.1 (docs/spec-obidos-v11.md).
+OBIDOS_OUT = re.compile(r"realidade aumentada|augmented reality|\bAR\b|comércio|commerce|\bloja|\bshop\b|"
+                        r"Diego Delso|CC BY-SA|POR PREENCHER|TO BE FILLED|\b25 (?:pontos|points)", re.I)
 
 
 def check_obidos(check, url, html, lang, page):
@@ -1202,11 +1204,86 @@ def check_obidos(check, url, html, lang, page):
     m = OBIDOS_OUT.search(text)
     check(not m, f"{url}: '{m.group(0) if m else ''}' fica de fora da página")
     check("Google Maps" in text, f"{url}: o voo 3D usa o Google Maps (dito na página)")
-    words = len(re.sub(r"<[^>]+>", " ", main).split())
-    check(300 <= words <= 500, f"{url}: cerca de 400 palavras, tem {words}")
+    # As transcrições e as legendas das imagens do leitor não contam: são o áudio por escrito.
+    prose = re.sub(r"<details\b.*?</details>|<figcaption\b.*?</figcaption>", " ", main, flags=re.S)
+    words = len(re.sub(r"<[^>]+>", " ", prose).split())
+    # v1.1: a secção da narração acrescenta ~140 palavras (separadores, quem conta, nota de IA).
+    check(300 <= words <= 600, f"{url}: entre 300 e 600 palavras fora das transcrições, tem {words}")
+    check(re.search(r"\b23 (?:pontos|points)\b", text), f"{url}: a v1.1 tem 23 pontos (dito na página)")
     check(page.meta.get("og:image") == SITE + OBIDOS_OG, f"{url}: og:image deve ser {OBIDOS_OG}")
-    check(len(re.findall(r"<picture\b", main)) == 4, f"{url}: hero, voo 3D e 2 capturas no telemóvel (4 imagens)")
+    narration = re.search(r'<section class="band"[^>]*aria-labelledby="(?:narracao|narration)">.*?</section>', main, re.S)
+    outside = main.replace(narration.group(0), "") if narration else main
+    check(len(re.findall(r"<picture\b", outside)) == 4, f"{url}: painel das lojas e 3 recortes da app (4 imagens)")
+    stores = re.findall(r'<a class="loja" href="([^"]+)" target="_blank" rel="noopener noreferrer">', main)
+    check(len(stores) == 2 and stores[0].startswith(OBIDOS_APP_STORE) and stores[1].startswith(OBIDOS_PLAY),
+          f"{url}: no ponto 4, os links da App Store e do Google Play, por esta ordem")
     check_pictures(check, url, main, True)
+    check_obidos_narration(check, url, narration.group(0) if narration else "", lang)
+
+
+# Óbidos v1.1 (docs/spec-obidos-v11.md): três narrações da app num leitor que simula o ecrã «Ouvir».
+OBIDOS_APP_STORE = "https://apps.apple.com/"
+OBIDOS_PLAY = "https://play.google.com/store/apps/details?id=pt.navego.obidos"
+OBIDOS_AUDIO_DIR = "/assets/audio/obidos/"
+OBIDOS_AUDIO_MAX = 1024 * 1024
+OBIDOS_NARRATIONS = 3
+OBIDOS_AI_IMAGE = {"pt-PT": "Reconstituição gerada com IA", "en": "AI-generated reconstruction"}
+OBIDOS_AI_VOICE = {"pt-PT": "Voz e personagem geradas com IA", "en": "AI-generated voice and character"}
+COMMONS = "https://commons.wikimedia.org/wiki/File:"
+
+
+def check_obidos_narration(check, url, html, lang):
+    check(html, f"{url}: falta a secção da narração (aria-labelledby narracao/narration)")
+    if not html:
+        return
+    items = re.findall(r'<article class="narracao"[^>]*>(.*?)</article>', html, re.S)
+    check(len(items) == OBIDOS_NARRATIONS, f"{url}: {OBIDOS_NARRATIONS} narrações, tem {len(items)}")
+    tabs = re.findall(r'<a class="leitor-tab" href="#([\w-]+)"', html)
+    ids = re.findall(r'<article class="narracao" id="([\w-]+)"', html)
+    check(tabs == ids and len(tabs) == OBIDOS_NARRATIONS, f"{url}: um separador por narração ({tabs} / {ids})")
+    for n, item in enumerate(items, 1):
+        where = f"{url}: narração {n}"
+        audios = re.findall(r"<audio\b([^>]*)>", item)
+        check(len(audios) == 1, f"{where}: um <audio>, tem {len(audios)}")
+        if audios:
+            a = dict(re.findall(r'([\w-]+)(?:="([^"]*)")?', audios[0]))
+            src = a.get("src", "")
+            check("controls" in a and a.get("preload") == "none" and "autoplay" not in a,
+                  f"{where}: <audio controls preload=\"none\"> sem autoplay")
+            check(src.startswith(OBIDOS_AUDIO_DIR) and src.endswith(".mp3"), f"{where}: áudio fora de {OBIDOS_AUDIO_DIR} ({src})")
+            check(src.endswith("-en.mp3") == (lang == "en"), f"{where}: o áudio tem de ser na língua da página ({src})")
+            f = file_for(src) if src.startswith("/") else None
+            check(f is not None and f.exists(), f"{where}: ficheiro de áudio em falta ({src})")
+            if f is not None and f.exists():
+                check(f.stat().st_size <= OBIDOS_AUDIO_MAX, f"{where}: {src} tem {f.stat().st_size} bytes (máx. 1 MB)")
+        lines = re.findall(r'<li data-inicio="([\d.]+)" data-fim="([\d.]+)"(?: data-img="([\w-]+)")?>([^<]+)</li>',
+                           re.search(r"<details\b.*?</details>", item, re.S).group(0) if "<details" in item else "")
+        check(len(lines) >= 4, f"{where}: transcrição em <details> com uma <li> por frase ({len(lines)})")
+        times = [(float(a), float(b)) for a, b, _, _ in lines]
+        check(all(a < b for a, b in times) and all(times[i][1] <= times[i + 1][0] + 0.01 for i in range(len(times) - 1)),
+              f"{where}: tempos das frases fora de ordem")
+        figs = re.findall(r'<figure class="leitor-img" data-img="([\w-]+)"( data-ia)?>(.*?)</figure>', item, re.S)
+        check(len(figs) == 3, f"{where}: 3 imagens (a foto de hoje e 2 reconstituições), tem {len(figs)}")
+        check({k for _, _, k, _ in lines if k} <= {k for k, _, _ in figs}, f"{where}: frases com imagens que não existem")
+        for key, ai, fig in figs:
+            cap = re.search(r"<figcaption>(.*?)</figcaption>", fig, re.S)
+            cap = cap.group(1) if cap else ""
+            if ai:
+                check(OBIDOS_AI_IMAGE[lang] in cap and "CC BY 4.0" in cap,
+                      f"{where}: a imagem {key} leva «{OBIDOS_AI_IMAGE[lang]}» e a licença na legenda")
+            else:
+                check(re.search(rf'<a href="{re.escape(COMMONS)}[^"]+" target="_blank" rel="noopener noreferrer">CC BY [\d.]+</a>', cap),
+                      f"{where}: a foto {key} leva o autor e a licença CC BY com link para a Commons")
+        check(OBIDOS_AI_VOICE[lang] in item, f"{where}: nota «{OBIDOS_AI_VOICE[lang]}» junto ao áudio")
+        controls = re.search(r'<div class="leitor-controlos" hidden>(.*?)</div>\s*<details', item, re.S)
+        check(controls is not None, f"{where}: controlos do leitor no HTML, com hidden (só com JS)")
+        if controls:
+            buttons = re.findall(r'<button type="button" class="([\w -]+)" aria-label="([^"]+)"', controls.group(1))
+            check(len(buttons) == 3, f"{where}: recuar, ouvir/pausa e avançar com nome ({buttons})")
+            check('type="range"' in controls.group(1), f"{where}: barra de progresso (input range)")
+    js = (ROOT / SITE_JS.lstrip("/")).read_text(encoding="utf-8")
+    body = js_function(js, "narrationPlayer")
+    check(body is not None, "site.js: função narrationPlayer (leitor da narração) em falta")
 
 
 def check_project_cards(check, url, main, lang_code):

@@ -492,6 +492,132 @@ a[target="_blank"]::after { content: "↗" / ""; margin-left: 0.3em; }
 @media (min-width: 52rem) {
   .case-feature { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 }
+/* Selos oficiais das lojas (Óbidos): um por cima do outro, no lugar da imagem de um ponto, com a mesma altura.
+   Os selos já trazem a seta implícita: o ↗ dos links externos sai. */
+.case-stores { display: grid; gap: 1rem; justify-items: start; }
+.lojas { list-style: none; display: grid; gap: 0.75rem; justify-items: start; }
+.loja { display: block; border-radius: 0.625rem; transition: transform var(--dur-1) var(--ease-ui); }
+.lojas .loja::after { content: none; }
+.loja:hover { transform: translateY(-1px); }
+.loja img { display: block; width: auto; height: 3.5rem; }
+.lojas-nota { max-width: 24rem; font-size: 0.75rem; line-height: 1.5; color: var(--muted); }
+@media (min-width: 52rem) {
+  .case-stores { margin-top: 0.25rem; }
+}
+/* Leitor da narração (Óbidos v1.1): simula o ecrã «Ouvir» da app, em Tinta nos dois modos (.theme-ink).
+   Sem JS: separadores como links, as 3 narrações seguidas, imagens em grelha com a legenda por baixo e o
+   <audio> nativo. Com JS (.is-ready): uma narração de cada vez, imagens sobrepostas que mudam com a frase,
+   legenda por cima da imagem e controlos próprios. */
+.leitor {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; padding: 1rem;
+  border-radius: 1rem; border: 1px solid var(--line);
+}
+.leitor > *, .leitor-narracoes > * { min-width: 0; }
+.leitor-escolha ul { list-style: none; display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.leitor-escolha li { flex: 0 0 auto; }
+.leitor-tab {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.95rem;
+  transition: border-color var(--dur-1) var(--ease-ui), background-color var(--dur-1) var(--ease-ui);
+}
+.leitor-tab:hover { border-color: var(--ink); }
+.leitor-tab[aria-current] { border-color: var(--accent); background: var(--surface); }
+.leitor-tab strong { display: block; line-height: 1.2; }
+.leitor-tab-onde { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+.leitor-tab-retrato img, .leitor-retrato img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: top; }
+.leitor-tab-retrato { flex: 0 0 2.5rem; }
+.leitor-tab-retrato img { width: 2.5rem; }
+.leitor-narracoes { display: grid; gap: 3rem; }
+.narracao { display: grid; gap: 1rem; align-content: start; }
+
+.leitor-palco { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
+.leitor-img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.5rem; }
+.leitor-img figcaption { margin-top: 0.4rem; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.02em; color: var(--muted); }
+.leitor-img figcaption a { color: var(--ink); }
+.leitor-selo {
+  display: inline-block; padding: 0.1rem 0.45rem; margin-right: 0.25rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-weight: 700; letter-spacing: 0.06em;
+}
+
+.leitor-quem { display: flex; align-items: center; gap: 1rem; }
+.leitor-retrato { flex: 0 0 3.5rem; }
+.leitor-retrato img { width: 3.5rem; border: 2px solid var(--accent); }
+.leitor-quem h3 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); margin: 0; }
+.leitor-onde, .leitor-epoca { font-family: var(--font-mono); font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); }
+.narracao audio { width: 100%; }
+
+.leitor-barra { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.leitor-tempos { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: var(--text-label); color: var(--muted); }
+.leitor-botoes { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+.leitor-botoes button {
+  display: inline-grid; place-items: center; width: 3rem; height: 3rem; padding: 0; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink);
+  transition: transform var(--dur-1) var(--ease-ui), border-color var(--dur-1) var(--ease-ui);
+}
+.leitor-botoes button:hover { border-color: var(--ink); }
+.leitor-botoes .leitor-tocar { width: 4.25rem; height: 4.25rem; border: 0; background: var(--accent); color: var(--on-accent); }
+.leitor-botoes .leitor-tocar:hover { transform: scale(1.05); }
+.leitor-botoes .icon { width: 1.4rem; height: 1.4rem; }
+.leitor-tocar .icon { width: 1.7rem; height: 1.7rem; }
+
+.leitor-transcricao { border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.leitor-transcricao summary { cursor: pointer; font-family: var(--font-mono); font-size: var(--text-label-lg); letter-spacing: 0.04em; min-height: 2.75rem; display: flex; align-items: center; }
+.leitor-transcricao summary::before { content: "▸" / ""; margin-right: 0.5rem; color: var(--accent); }
+.leitor-transcricao[open] summary::before { content: "▾" / ""; }
+.leitor-transcricao ol { list-style: none; display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+.leitor-transcricao li { padding: 0.35rem 0 0.35rem 0.85rem; border-left: 2px solid var(--line); color: var(--muted); }
+.js .leitor-transcricao li { cursor: pointer; }
+.leitor-transcricao li.is-now { border-left-color: var(--accent); color: var(--ink); }
+.leitor-nota { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: 0.02em; color: var(--muted); }
+
+/* Com JS: uma narração de cada vez e o palco como no ecrã «Ouvir». */
+html:not(.js) .leitor-legenda { display: none; }
+.js .leitor.is-ready .narracao:not(.is-active) { display: none; }
+/* As imagens empilham-se na mesma célula da grelha; em mobile a legenda fica por baixo, com altura fixa (os
+   controlos não saltam entre frases); a partir de 40rem fica por cima da imagem, como na app. */
+.js .leitor.is-ready .leitor-palco {
+  display: grid; overflow: hidden; border-radius: 0.75rem; background: var(--surface);
+}
+.js .leitor.is-ready .leitor-img {
+  grid-area: 1 / 1; position: relative; overflow: hidden; opacity: 0; transition: opacity var(--dur-2) var(--ease-ui);
+}
+.js .leitor.is-ready .leitor-img.is-on { opacity: 1; }
+.js .leitor.is-ready .leitor-img img {
+  aspect-ratio: 4 / 3; border-radius: 0; transform: scale(1); transition: transform 14s linear;
+}
+@media (min-width: 40rem) { .js .leitor.is-ready .leitor-img img { aspect-ratio: 3 / 2; } }
+.js .leitor.is-ready .leitor-img.is-on img { transform: scale(1.08); }
+.js .leitor.is-ready .leitor-img figcaption {
+  position: absolute; top: 0.75rem; left: 0.75rem; right: 0.75rem; width: fit-content; max-width: calc(100% - 1.5rem); margin: 0;
+  padding: 0.3rem 0.6rem; border-radius: 999px; color: var(--ink);
+  background: color-mix(in srgb, var(--tinta) 72%, transparent);
+}
+.js .leitor.is-ready .leitor-legenda {
+  grid-area: 2 / 1; display: grid; align-content: start; gap: 0.35rem; min-height: 8.5rem; padding: 1rem 1rem 1.1rem;
+  color: var(--cal); font-size: 1rem; line-height: 1.4;
+}
+.js .leitor.is-ready .leitor-antes { display: none; }
+@media (min-width: 40rem) {
+  .js .leitor.is-ready .leitor-legenda {
+    grid-area: 1 / 1; align-self: end; align-content: end; z-index: 1; min-height: 0; padding: 4rem 1.25rem 1.1rem;
+    background: linear-gradient(to top, color-mix(in srgb, var(--tinta) 92%, transparent) 35%, transparent);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+  }
+  .js .leitor.is-ready .leitor-antes { display: block; }
+}
+.leitor-antes { color: color-mix(in srgb, var(--cal) 72%, transparent); font-size: 0.85em; }
+.leitor-agora { font-weight: 700; }
+.js .leitor-agora:empty, .js .leitor-antes:empty { display: none; }
+.js .narracao .leitor-i-pause { display: none; }
+.js .narracao.is-playing .leitor-i-pause { display: inline; }
+.js .narracao.is-playing .leitor-i-play { display: none; }
+
+@media (min-width: 52rem) {
+  .leitor { grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; padding: 1.5rem; }
+  .leitor-escolha ul { flex-direction: column; overflow: visible; }
+  .leitor-tab { border-radius: 0.75rem; }
+}
+
 .stats { display: grid; gap: 1px; margin: 0; grid-template-columns: repeat(2, 1fr); background: var(--line); border: 1px solid var(--line); }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.25rem; padding: 1.25rem; background: var(--paper); }
 .stats div:last-child { grid-column: 1 / -1; }
@@ -611,6 +737,8 @@ address { font-style: normal; }
   .cta-title { transform: none; }
   /* Cartões de projeto: a ilustração fica parada e completa (o site.js também não põe .is-playing). */
   .art > g { animation: none; transform: none; }
+  /* Leitor da narração: a imagem muda sem fundido e sem zoom lento. */
+  .js .leitor.is-ready .leitor-img.is-on img, .leitor-botoes .leitor-tocar:hover, .loja:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 40rem) {
   .marquee-track { padding-inline: 1.5rem; }

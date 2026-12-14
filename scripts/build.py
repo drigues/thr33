@@ -7,7 +7,7 @@ Corre com: python3 scripts/build.py
 - src/layout.html: esqueleto da página; o resto sai dos componentes abaixo.
 
 Cada página é uma cabeça (hero ou page) seguida de secções. Cada secção tem um "type"
-(cards, ticks, projects, steps, services, split, facts, ficha, features, stats, prose, text, cta) e,
+(cards, ticks, projects, steps, services, split, facts, ficha, features, stats, narracao, prose, text, cta) e,
 se tiver "label", leva uma etiqueta numerada (01), (02)… pela ordem em que aparece. Uma secção com
 "hidden": true fica nos conteúdos mas não sai no HTML nem conta para a numeração.
 
@@ -22,6 +22,7 @@ CreativeWork) feito com os dados de site.organization e das páginas, e o sitema
 import hashlib
 import json
 import re
+import shutil
 import struct
 import subprocess
 from datetime import date
@@ -256,10 +257,23 @@ def features(section):
         if images:
             pics = "".join(picture(i) for i in images)
             media = f'\n            <div class="case-media case-media-{len(images)}">{pics}</div>'
-        cls = "case-feature" if images else "case-feature case-feature-text"
+        elif item.get("stores"):
+            media = "\n            " + store_links(item["stores"], item["stores_note"])
+        cls = "case-feature" if images or item.get("stores") else "case-feature case-feature-text"
         rows.append(f'<li class="{cls}">\n            {text}{media}\n          </li>')
     return (heading(section) + "\n        " + intro(section)
             + '\n        <ol class="case-features" role="list">\n          ' + "\n          ".join(rows) + "\n        </ol>")
+
+
+def store_links(stores, note):
+    """Selos oficiais das lojas (App Store e Google Play), um por cima do outro, no lugar da imagem.
+    Ficheiros da Apple e da Google, alojados em /assets/img/lojas/; a nota das marcas vai por baixo."""
+    links = "".join(
+        f'<li><a class="loja" href="{attr(st["href"])}" target="_blank" rel="noopener noreferrer">'
+        f'<img src="{attr(st["badge"])}" alt="{attr(st["alt"])}" width="{st["width"]}" height="{st["height"]}"></a></li>'
+        for st in stores)
+    return (f'<div class="case-stores"><ul class="lojas" role="list">{links}</ul>'
+            f'<p class="lojas-nota">{note}</p></div>')
 
 
 def stats(section):
@@ -275,6 +289,92 @@ def stats(section):
 
 def heading(section):
     return f'<h2 id="{section["id"]}">{section["h2"]}</h2>'
+
+
+# ---------------------------------------------------------------- leitor da narração (Óbidos v1.1)
+
+AUDIO_URL = "/assets/audio/"
+# Ícones do leitor (formas do Lucide, ISC, como o sprite): inline porque só existem aqui.
+PLAYER_ICONS = {
+    "back": '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    "forward": '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+    "play": '<polygon class="leitor-i-play" points="6 3 20 12 6 21 6 3"/>'
+            '<g class="leitor-i-pause"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></g>',
+}
+
+
+def player_icon(name):
+    return (f'<svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" '
+            f'{ICON_PAINT}>{PLAYER_ICONS[name]}</svg>')
+
+
+def clock(seconds):
+    s = round(seconds)
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def narration_figure(image, ui):
+    """Uma imagem do leitor: a foto de hoje (autor e licença com link) ou uma reconstituição com IA (etiqueta
+    visível, autor e licença, como na app; AI Act, art. 50.º)."""
+    if image.get("ai"):
+        caption = (f'<span class="leitor-selo" aria-hidden="true">{ui["ai_badge"]} ✦</span> '
+                   f'{ui["ai_image"]} · {image["era"]} · {image["author"]}, {image["licence"]}')
+    else:
+        caption = (f'{ui["photo"]}: {image["author"]}, <a href="{attr(image["link"])}" target="_blank" '
+                   f'rel="noopener noreferrer">{image["licence"]}</a>')
+    ai = " data-ia" if image.get("ai") else ""
+    return (f'<figure class="leitor-img" data-img="{image["key"]}"{ai}>{picture(image)}'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
+def narration_item(item, ui):
+    """Uma narração da app: imagens, quem conta, o <audio> nativo (sem JS) e os controlos do leitor (com JS,
+    o site.js tira o hidden e esconde o nativo), a transcrição frase a frase e a nota de IA junto ao áudio."""
+    nid = item["id"]
+    figures = "".join(narration_figure(i, ui) for i in item["images"])
+    lines = "".join(
+        f'<li data-inicio="{start:g}" data-fim="{end:g}"' + (f' data-img="{img}"' if img else "") + f">{escape(text, quote=False)}</li>"
+        for start, end, text, img in item["lines"])
+    portrait = picture(item["portrait"], cls="leitor-retrato")
+    controls = (
+        f'<div class="leitor-controlos" hidden>\n'
+        f'            <input class="leitor-barra" type="range" min="0" max="{item["duration"]:g}" step="0.1" value="0" '
+        f'aria-label="{attr(ui["seek"])}">\n'
+        f'            <p class="leitor-tempos" aria-hidden="true"><span class="leitor-tempo">0:00</span>'
+        f'<span>{clock(item["duration"])}</span></p>\n'
+        f'            <div class="leitor-botoes">'
+        f'<button type="button" class="leitor-recuar" aria-label="{attr(ui["back"])}">{player_icon("back")}</button>'
+        f'<button type="button" class="leitor-tocar" aria-label="{attr(ui["play"])}" data-label-play="{attr(ui["play"])}" '
+        f'data-label-pause="{attr(ui["pause"])}">{player_icon("play")}</button>'
+        f'<button type="button" class="leitor-avancar" aria-label="{attr(ui["forward"])}">{player_icon("forward")}</button>'
+        f'</div>\n          </div>')
+    return (
+        f'<article class="narracao" id="{nid}" aria-labelledby="{nid}-nome" data-narracao>\n'
+        f'          <div class="leitor-palco">{figures}'
+        f'<p class="leitor-legenda" aria-hidden="true"><span class="leitor-antes"></span> <span class="leitor-agora"></span></p></div>\n'
+        f'          <div class="leitor-quem">{portrait}<div>'
+        f'<p class="leitor-onde">{ui["now"]} · {item["place"]}</p>'
+        f'<h3 id="{nid}-nome">{item["narrator"]}</h3><p class="leitor-epoca">{item["era"]}</p></div></div>\n'
+        f'          <audio controls preload="none" src="{AUDIO_URL}{item["audio"]}"></audio>\n'
+        f'          {controls}\n'
+        f'          <details class="leitor-transcricao"><summary>{ui["transcript"]}</summary><ol>{lines}</ol></details>\n'
+        f'          <p class="leitor-nota">{ui["ai_voice"]}</p>\n'
+        f'        </article>')
+
+
+def narration(section):
+    """Ouvir e recuar no tempo (Óbidos v1.1): separadores com o retrato de quem conta e uma narração por
+    separador. Sem JS os separadores são links para cada narração, todas visíveis; com JS só a escolhida."""
+    ui = section["ui"]
+    tabs = "".join(
+        f'<li><a class="leitor-tab" href="#{i["id"]}">{picture(i["portrait"], cls="leitor-tab-retrato")}'
+        f'<span><strong>{i["narrator"]}</strong> <span class="leitor-tab-onde">{i["place"]}</span></span></a></li>'
+        for i in section["items"])
+    items = "\n        ".join(narration_item(i, ui) for i in section["items"])
+    return (heading(section) + "\n        " + intro(section)
+            + f'\n        <div class="leitor theme-ink" data-leitor>\n'
+            f'        <nav class="leitor-escolha" aria-label="{attr(ui["choose"])}"><ul>{tabs}</ul></nav>\n'
+            f'        <div class="leitor-narracoes">\n        {items}\n        </div>\n        </div>')
 
 
 SCENES = {"projects": "ink", "cta": "telha"}
@@ -351,6 +451,7 @@ def section_html(section, counter, project_items=()):
         "projects": lambda s: projects(s, project_items),
         "features": features,
         "stats": stats,
+        "narracao": narration,
         "text": lambda s: "\n        ".join(x for x in (heading(s), intro(s), actions(s["actions"])) if x),
         "cta": cta,
     }[kind](section)
@@ -773,8 +874,18 @@ def write_sitemap(content):
     )
 
 
+def copy_audio():
+    """O áudio (src/audio/) vai tal como está para public/assets/audio/; só se copia o que mudou."""
+    for f in sorted((SRC / "audio").rglob("*.mp3")):
+        target = OUT / "assets" / "audio" / f.relative_to(SRC / "audio")
+        if not target.exists() or target.read_bytes() != f.read_bytes():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, target)
+
+
 def main():
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
+    copy_audio()
     content = {lang: load_content(lang) for lang in ("pt", "en")}
     write_icons()  # antes das páginas: a versão do icons.svg no HTML vem do sprite novo
     urls = [render(lang, name, layout, content) for lang in ("pt", "en") for name in ROUTES]
