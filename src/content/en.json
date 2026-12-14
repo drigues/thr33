@@ -29,6 +29,37 @@
       "policy": "Read the cookie policy",
       "accept": "Accept analytics cookies",
       "reject": "Reject analytics cookies"
+    },
+    "organization": {
+      "name": "Thr33 Labs",
+      "legal_name": "THR33XYZ LABS - TECNOLOGIA E CONSULTORIA, UNIPESSOAL LDA",
+      "logo": "/assets/logo.png",
+      "email": "hello@thr33.xyz",
+      "telephone": "+351936466845",
+      "tax_id": "519573021",
+      "founding_date": "2026",
+      "address": {
+        "street": "Beco da Serra, 2, Sobral da Lagoa",
+        "postal_code": "2510-651",
+        "locality": "Óbidos",
+        "country": "PT"
+      },
+      "area_served": [
+        {
+          "type": "Country",
+          "name": "Portugal"
+        },
+        {
+          "type": "Continent",
+          "name": "Europe"
+        }
+      ],
+      "social": [
+        {
+          "name": "LinkedIn",
+          "url": "https://www.linkedin.com/company/thr33-xyz/"
+        }
+      ]
     }
   },
   "projects": [
