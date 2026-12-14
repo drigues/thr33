@@ -1462,6 +1462,8 @@ def check_json_ld(check, url, html, lang, interior):
             size = png_size(f) if f.exists() else None
             check(size is not None and min(size) >= LOGO_MIN,
                   f"{url}: o logo ({logo}) tem de ser um PNG com pelo menos {LOGO_MIN}×{LOGO_MIN} px")
+        # O Rich Results Test lê a Organization com morada também como Local business, que pede image.
+        check(org.get("image") == logo, f"{url}: Organization sem image igual ao logo ({org.get('image')})")
         check(org.get("email") == EMAIL, f"{url}: Organization sem email {EMAIL}")
         check(org.get("telephone") == PHONE_HREF[len("tel:"):], f"{url}: Organization sem telefone")
         address = org.get("address") or {}
