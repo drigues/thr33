@@ -79,8 +79,9 @@ HOME_LABELS = {"pt-PT": ["Serviços", "Projetos", "Processo", "Sobre"], "en": ["
 # #58: 3 serviços e 3 passos no processo.
 HOME_ICONS = {"service": 3, "step": 3}
 SERVICES_PAGE_ICONS = 3
-# Cores por secção (#31): Projetos veste Tinta e o CTA final veste Telha.
-SCENES = {"/": ["ink", "telha"], "/servicos/": ["telha"], "/produtos/": ["ink"], "/produtos/get-it-vac/": ["telha"],
+# Cores por secção (#31): o CTA final veste Telha. Projetos deixou de vestir Tinta: no tema claro a página
+# escurecia a meio do scroll; agora cada tema vai de cima a baixo e só o fim fica em Telha.
+SCENES = {"/": ["telha"], "/servicos/": ["telha"], "/produtos/get-it-vac/": ["telha"],
           "/produtos/obidos/": ["telha"]}
 # CTA final e rodapé (#32): "Vamos falar?" em tamanho de hero, email grande e rodapé em duas linhas.
 CTA_TITLE = {"pt-PT": "Vamos falar?", "en": "Shall we talk?"}
@@ -324,7 +325,7 @@ def check_tokens(check):
     ink_section = css_block(css, r"\.theme-ink")
     check(ink_section is not None, "tokens.css: classe .theme-ink (secção em Tinta) em falta")
 
-    for scene in ("ink", "telha"):
+    for scene in ("telha",):
         check(re.search(rf'html:not\(\.scenes\) \.scene-{scene}\b', css),
               f"tokens.css: falta html:not(.scenes) .scene-{scene} (cor final sem JS e com reduced motion)")
 
@@ -333,7 +334,7 @@ def check_tokens(check):
         schemes["escuro"] = {**light, **css_vars(dark_media.group(1))}
     if ink_section is not None:
         schemes[".theme-ink"] = {**light, **css_vars(ink_section)}
-    for scene in ("ink", "telha"):
+    for scene in ("telha",):
         block = css_block(css, rf'html\.scenes\[data-scene="{scene}"\]')
         check(block is not None, f'tokens.css: falta html.scenes[data-scene="{scene}"]')
         if block is not None:

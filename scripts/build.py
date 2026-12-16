@@ -377,14 +377,14 @@ def narration(section):
             f'        <div class="leitor-narracoes">\n        {items}\n        </div>\n        </div>')
 
 
-SCENES = {"projects": "ink", "cta": "telha"}
+SCENES = {"cta": "telha"}
 
 
 def band(section, num, body, lab=None):
     """Secção padrão: etiqueta numerada (se houver), título e corpo.
 
-    Projetos veste Tinta e o CTA veste Telha (#31): classe scene-* para a cor sem JS e
-    data-scene para o site.js mudar a cor da página inteira.
+    O CTA veste Telha (#31): classe scene-* para a cor sem JS e data-scene para o site.js
+    mudar a cor da página inteira. Projetos já não veste Tinta (no tema claro escurecia a página).
     """
     if lab is None:
         lab = label(section["label"], num) if num else ""
