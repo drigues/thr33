@@ -78,20 +78,6 @@
       }
     },
     {
-      "id": "revez3d",
-      "name": "Revez3D",
-      "text": "Shared SketchUp projects, one person at a time. Client folders synced across Macs and an extension that reserves each file for whoever is editing it.",
-      "image": {
-        "art": "revez3d",
-        "alt": "Revez3D illustration: the same client folder on two Macs, a SketchUp file in use by Rita since 14:30, and the file-in-use warning in Ana's SketchUp."
-      },
-      "link": {
-        "text": "Visit revez3d.thr33.xyz",
-        "href": "https://revez3d.thr33.xyz/",
-        "external": true
-      }
-    },
-    {
       "id": "obidos",
       "name": "Óbidos — Guia da Vila",
       "text": "3D flight over the village, 23 points and five characters who tell its story, in Portuguese and English.",
@@ -152,8 +138,7 @@
           "UX/UI",
           "Hardware",
           "Games",
-          "Augmented reality",
-          "Laravel"
+          "Augmented reality"
         ]
       },
       "sections": [

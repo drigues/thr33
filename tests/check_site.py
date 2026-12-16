@@ -102,8 +102,8 @@ FICHA_LABEL = {"pt-PT": "(Ficha)", "en": "(Fact sheet)"}
 FICHA_EXTRA = {"pt-PT": {"Constituição": "2026"}, "en": {"Incorporated": "2026"}}
 # Marquee (#28): competências em loop na página inicial; a cópia para o loop não é lida duas vezes.
 MARQUEE = {
-    "pt-PT": ["Consultoria", "Web", "Apps", "UX/UI", "Hardware", "Jogos", "Realidade aumentada", "Laravel"],
-    "en": ["Consulting", "Web", "Apps", "UX/UI", "Hardware", "Games", "Augmented reality", "Laravel"],
+    "pt-PT": ["Consultoria", "Web", "Apps", "UX/UI", "Hardware", "Jogos", "Realidade Aumentada"],
+    "en": ["Consulting", "Web", "Apps", "UX/UI", "Hardware", "Games", "Augmented reality"],
 }
 SITE_JS_MAX_GZIP = 8 * 1024    # o site.js comprimido
 JS_TOTAL_MAX_GZIP = 70 * 1024  # orçamento total de JS da spec (gzip)
@@ -1024,12 +1024,11 @@ GET_IT_VAC_RESULTS = {"pt-PT": "resultados", "en": "results"}
 GET_IT_VAC_RETIRED = re.compile(r"ESP32|Laravel 12|\bForge\b|Hetzner|placeholder|O nosso papel|Our role|Feito em|Built in", re.I)
 GET_IT_VAC_MCU = {"pt-PT": "microcontroladores", "en": "microcontrollers"}
 # Cartões de projeto (#59): um só componente, igual no Início e em Projetos, com ilustração SVG do site.
-# #68: Vizia, Revez3D, Óbidos e Get It Vac, por esta ordem. (nome, link externo ou None, caso de estudo PT/EN)
+# #68: Vizia, Óbidos e Get It Vac, por esta ordem (o Revez3D saiu). (nome, link externo ou None, caso de estudo PT/EN)
 PROJECT_CARDS = [("vizia", "https://vizia.thr33.xyz", None),
-                 ("revez3d", "https://revez3d.thr33.xyz/", None),
                  ("obidos", None, {"pt-PT": "/produtos/obidos/", "en": "/en/products/obidos/"}),
                  ("get-it-vac", None, {"pt-PT": "/produtos/get-it-vac/", "en": "/en/products/get-it-vac/"})]
-PROJECT_NAMES = ["Vizia - Arquitetura em AR", "Revez3D", "Óbidos — Guia da Vila", "Get It Vac"]
+PROJECT_NAMES = ["Vizia - Arquitetura em AR", "Óbidos — Guia da Vila", "Get It Vac"]
 # #63: a ilustração vai inline no cartão (SVG com role="img"), com as peças em grupos para animar.
 CARD_ART = BASE / "src" / "art" / "cartoes"
 CARD_PIECES = {

@@ -78,20 +78,6 @@
       }
     },
     {
-      "id": "revez3d",
-      "name": "Revez3D",
-      "text": "Projetos SketchUp partilhados, à vez. Pastas de cliente sincronizadas entre Macs e uma extensão que reserva cada ficheiro a quem o está a editar.",
-      "image": {
-        "art": "revez3d",
-        "alt": "Ilustração do Revez3D: a mesma pasta de cliente em dois Macs, um ficheiro SketchUp «Com a Rita · 14:30» e o aviso de ficheiro em uso no SketchUp da Ana."
-      },
-      "link": {
-        "text": "Visitar revez3d.thr33.xyz",
-        "href": "https://revez3d.thr33.xyz/",
-        "external": true
-      }
-    },
-    {
       "id": "obidos",
       "name": "Óbidos — Guia da Vila",
       "text": "Voo 3D sobre a vila, 23 pontos e cinco personagens que contam a história, em português e inglês.",
@@ -152,8 +138,7 @@
           "UX/UI",
           "Hardware",
           "Jogos",
-          "Realidade aumentada",
-          "Laravel"
+          "Realidade Aumentada"
         ]
       },
       "sections": [
