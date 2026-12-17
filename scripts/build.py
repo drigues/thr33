@@ -7,7 +7,7 @@ Corre com: python3 scripts/build.py
 - src/layout.html: esqueleto da página; o resto sai dos componentes abaixo.
 
 Cada página é uma cabeça (hero ou page) seguida de secções. Cada secção tem um "type"
-(cards, ticks, projects, steps, services, split, facts, ficha, features, stats, narracao, prose, text, cta) e,
+(cards, ticks, projects, steps, services, split, facts, ficha, features, stats, narracao, faq, prose, text, cta) e,
 se tiver "label", leva uma etiqueta numerada (01), (02)… pela ordem em que aparece. Uma secção com
 "hidden": true fica nos conteúdos mas não sai no HTML nem conta para a numeração.
 
@@ -15,8 +15,8 @@ As imagens são <picture> com AVIF e WebP (#34): larguras e sizes em src/images/
 da imagem-mestre em src/images/, ficheiros gerados por scripts/images.py. O alt vem dos conteúdos.
 A pixel art ("pixel_art" no images.json) vai só em WebP sem perdas.
 
-SEO técnico: cada página leva um JSON-LD (Organization, WebSite e, conforme a página, BreadcrumbList e
-CreativeWork) feito com os dados de site.organization e das páginas, e o sitemap.xml leva em cada <url> o
+SEO técnico: cada página leva um JSON-LD (Organization, WebSite e, conforme a página, BreadcrumbList,
+CreativeWork, a app do caso e FAQPage) feito com os dados de site.organization e das páginas, e o sitemap.xml leva em cada <url> o
 <lastmod> da última alteração da página no git.
 """
 import hashlib
@@ -429,6 +429,14 @@ def prose(section):
     return '    <div class="wrap prose">\n      ' + "\n\n      ".join(out) + "\n    </div>"
 
 
+def faq(section):
+    """Perguntas frequentes à vista (sem <details>: o texto não fica escondido), com o mesmo texto do FAQPage."""
+    items = "\n          ".join(
+        f'<div class="faq-item">\n            <h3>{i["q"]}</h3>\n'
+        f'            <div class="faq-answer"><p>{i["a"]}</p></div>\n          </div>' for i in section["items"])
+    return heading(section) + f'\n        <div class="faq">\n          {items}\n        </div>'
+
+
 def section_html(section, counter, project_items=()):
     kind = section["type"]
     if kind == "services":
@@ -453,6 +461,7 @@ def section_html(section, counter, project_items=()):
         "stats": stats,
         "narracao": narration,
         "text": lambda s: "\n        ".join(x for x in (heading(s), intro(s), actions(s["actions"])) if x),
+        "faq": faq,
         "cta": cta,
     }[kind](section)
     return band(section, num, body)
@@ -629,10 +638,15 @@ def plain(text):
     return " ".join(unescape(re.sub(r"<[^>]+>", "", text)).split())
 
 
-def organization(site):
-    """A Thr33 Labs como Organization (não LocalBusiness: a sede não recebe público)."""
+def organization(site, lang):
+    """A Thr33 Labs como Organization (não LocalBusiness: a sede não recebe público).
+
+    O @id é o mesmo em todas as páginas e línguas: é por ele que a Google, o Bing e as IAs juntam a entidade.
+    A Navego vai como brand (Organization, não Brand) com o @id que o navego.pt usa para si próprio.
+    """
     org = site["organization"]
     address = org["address"]
+    brand = org["brand"]
     return {
         "@type": "Organization",
         "@id": ORG_ID,
@@ -654,6 +668,15 @@ def organization(site):
         },
         "areaServed": [{"@type": a["type"], "name": a["name"]} for a in org["area_served"]],
         "sameAs": [s["url"] for s in org["social"]],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": org["contact_type"],
+            "email": org["email"],
+            "telephone": org["telephone"],
+            "url": SITE + url_for(lang, "contacto"),
+            "availableLanguage": ["pt-PT", "en"],
+        },
+        "brand": {"@type": "Organization", "@id": brand["id"], "name": brand["name"], "url": brand["url"]},
     }
 
 
@@ -678,18 +701,51 @@ def breadcrumb_list(site, lang, name, page):
 def creative_work(site, lang, name, page):
     """Página de caso: o projeto como CreativeWork, com a imagem de partilha e a Thr33 Labs como autora."""
     url = SITE + url_for(lang, name)
-    return {"@type": "CreativeWork", "@id": url + "#work", "name": plain(page["head"]["h1"]),
+    work = {"@type": "CreativeWork", "@id": url + "#work", "name": plain(page["head"]["h1"]),
             "description": plain(page["description"]), "url": url, "inLanguage": site["html_lang"],
             "image": SITE + page["og_image"], "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}}
+    if "app" in page:
+        work["about"] = {"@id": url + "#app"}
+    return work
+
+
+def application(site, lang, name, page):
+    """O produto da página de caso (page.app): MobileApplication ou SoftwareApplication, com o site do produto
+    em url e as lojas em sameAs. Feito pela Thr33 Labs e publicado com a marca Navego."""
+    app = page["app"]
+    node = {"@type": app["type"], "@id": SITE + url_for(lang, name) + "#app", "name": plain(page["head"]["h1"]),
+            "description": plain(page["head"]["lead"]), "url": app["url"],
+            "applicationCategory": app["category"], "operatingSystem": app["os"]}
+    if app.get("stores"):
+        node["sameAs"] = app["stores"]
+    if app.get("languages"):
+        node["inLanguage"] = app["languages"]
+    if app.get("free"):
+        node["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+    node["author"] = {"@id": ORG_ID}
+    node["publisher"] = {"@id": site["organization"]["brand"]["id"]}
+    return node
+
+
+def faq_page(site, lang, name, page):
+    """FAQPage com o texto do FAQ visível (secção faq), sem HTML."""
+    faq = next(s for s in page["sections"] if s["type"] == "faq")
+    return {"@type": "FAQPage", "@id": SITE + url_for(lang, name) + "#" + faq["id"], "inLanguage": site["html_lang"],
+            "mainEntity": [{"@type": "Question", "name": plain(i["q"]),
+                            "acceptedAnswer": {"@type": "Answer", "text": plain(i["a"])}} for i in faq["items"]]}
 
 
 def json_ld(site, lang, name=None, page=None):
     """Um só <script type="application/ld+json"> com @graph. É um bloco de dados: a CSP não o bloqueia."""
-    graph = [organization(site), website(site, lang)]
+    graph = [organization(site, lang), website(site, lang)]
     if name and name != "inicio":
         graph.append(breadcrumb_list(site, lang, name, page))
     if name in PARENT:
         graph.append(creative_work(site, lang, name, page))
+    if page and "app" in page:
+        graph.append(application(site, lang, name, page))
+    if page and any(s["type"] == "faq" for s in page["sections"]):
+        graph.append(faq_page(site, lang, name, page))
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
     data = data.replace("</", "<\\/")  # nunca fecha o <script> antes do tempo
     return '  <script type="application/ld+json">\n' + data + "\n  </script>"

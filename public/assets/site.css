@@ -635,6 +635,13 @@ html:not(.js) .leitor-legenda { display: none; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 
+/* Perguntas frequentes (Serviços): tudo à vista, pergunta e resposta lado a lado a partir de 48rem. */
+.faq { border-top: 1px solid var(--line); }
+.faq-item { display: grid; gap: 0.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 48rem) { .faq-item { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; } }
+.faq-item h3 { margin: 0; }
+.faq-answer p { margin: 0; max-width: 44rem; }
+
 /* (Ficha) na página Sobre (#33): como os créditos de um filme. Uma coluna em mobile; a partir de
    40rem, termo à direita e valor à esquerda, com a divisão ao meio. */
 .ficha {

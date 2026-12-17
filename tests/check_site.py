@@ -1493,6 +1493,86 @@ ADDRESS = {"streetAddress": "Beco da Serra, 2, Sobral da Lagoa", "postalCode": "
            "addressLocality": "Óbidos", "addressCountry": "PT"}
 SITE_START = date(2026, 1, 1)  # nenhuma página é anterior à constituição da empresa
 
+# Entidade (2026-12-17): a Thr33 Labs com um só nome em todo o lado, ligada à marca Navego e aos produtos.
+BRAND_NAME = "Thr33 Labs"
+NAVEGO_ID = "https://navego.pt/#organization"
+CONTACT = {"pt-PT": "/contacto/", "en": "/en/contact/"}
+OBIDOS_APP_ID = "id6842543941"
+OBIDOS_STORES = {f"https://apps.apple.com/app/{OBIDOS_APP_ID}",
+                 "https://play.google.com/store/apps/details?id=pt.navego.obidos"}
+# Página de caso → (tipo, site do produto, links das lojas que o sameAs tem de ter)
+APPS = {
+    "/produtos/obidos/": ("MobileApplication", "https://obidos.navego.pt/", OBIDOS_STORES),
+    "/en/products/obidos/": ("MobileApplication", "https://obidos.navego.pt/", OBIDOS_STORES),
+    "/produtos/get-it-vac/": ("SoftwareApplication", "https://vac.navego.pt/", set()),
+    "/en/products/get-it-vac/": ("SoftwareApplication", "https://vac.navego.pt/", set()),
+}
+# FAQ visível (HTML) e FAQPage com o mesmo texto, só na página de serviços.
+FAQ_PAGES = {"/servicos/", "/en/services/"}
+FAQ_MIN, FAQ_MAX = 5, 8
+FAQ_ITEM = re.compile(r'<div class="faq-item">\s*<h3[^>]*>(.*?)</h3>\s*<div class="faq-answer">(.*?)</div>\s*</div>', re.S)
+
+
+def plain_text(html):
+    """Texto sem etiquetas e com espaços normalizados, para comparar o HTML com o JSON-LD."""
+    text = re.sub(r"<br\s*/?>", " ", html)
+    return " ".join(re.sub(r"<[^>]+>", " ", text).replace("&amp;", "&").split()).replace(" .", ".").replace(" ,", ",")
+
+
+def check_brand_name(check, url, html, meta):
+    """O nome é sempre «Thr33 Labs»: og:site_name, JSON-LD e o texto não usam outra grafia."""
+    check(meta.get("og:site_name") == BRAND_NAME, f"{url}: og:site_name {meta.get('og:site_name')}, esperado {BRAND_NAME}")
+    variants = set(re.findall(r"thr33[\s_\-]*labs\b", html, re.I)) - {BRAND_NAME}
+    check(not variants, f"{url}: o nome tem de ser sempre «{BRAND_NAME}», aparece {sorted(variants)}")
+
+
+def check_apps(check, url, html, nodes):
+    """Páginas de caso: a app como MobileApplication/SoftwareApplication, ligada ao site e às lojas."""
+    if url not in APPS:
+        check(not (nodes.get("MobileApplication") or nodes.get("SoftwareApplication")),
+              f"{url}: só as páginas de caso levam a app no JSON-LD")
+        return
+    kind, site, stores = APPS[url]
+    if stores:
+        check(re.search(rf'href="https://apps\.apple\.com/[^"]*{OBIDOS_APP_ID}"', html),
+              f"{url}: falta o link visível da App Store ({OBIDOS_APP_ID})")
+    apps = nodes.get(kind, [])
+    check(len(apps) == 1, f"{url}: falta o {kind} no JSON-LD ({len(apps)})")
+    if not apps:
+        return
+    app = apps[0]
+    check(app.get("@id") == SITE + url + "#app", f"{url}: {kind} com @id {app.get('@id')}")
+    check(app.get("name") and app.get("description") and "<" not in app["name"] + app["description"],
+          f"{url}: {kind} sem name ou description em texto simples")
+    check(app.get("url") == site, f"{url}: {kind} com url {app.get('url')}, esperado {site}")
+    check(stores <= set(app.get("sameAs", [])), f"{url}: {kind} sem os links das lojas {sorted(stores)}")
+    check(app.get("applicationCategory") and app.get("operatingSystem"),
+          f"{url}: {kind} sem applicationCategory ou operatingSystem")
+    check(app.get("author") == {"@id": ORG_ID}, f"{url}: {kind} sem autor {ORG_ID}")
+    check(app.get("publisher") == {"@id": NAVEGO_ID}, f"{url}: {kind} sem publisher {NAVEGO_ID}")
+    works = nodes.get("CreativeWork", [])
+    check(bool(works) and works[0].get("about") == {"@id": app.get("@id")},
+          f"{url}: o CreativeWork tem de ter about a apontar para a app")
+
+
+def check_faq(check, url, html, nodes):
+    """FAQ visível em HTML na página de serviços e FAQPage com exatamente o mesmo texto."""
+    faqs = nodes.get("FAQPage", [])
+    if url not in FAQ_PAGES:
+        check(not faqs and 'class="faq"' not in html, f"{url}: o FAQ só existe na página de serviços")
+        return
+    main = html[html.index("<main"):html.index("</main>")] if "<main" in html else ""
+    visible = [(plain_text(q), plain_text(a)) for q, a in FAQ_ITEM.findall(main)]
+    check(FAQ_MIN <= len(visible) <= FAQ_MAX, f"{url}: o FAQ visível tem {len(visible)} perguntas, esperado {FAQ_MIN} a {FAQ_MAX}")
+    check(len(faqs) == 1, f"{url}: falta o FAQPage no JSON-LD ({len(faqs)})")
+    if not faqs:
+        return
+    data = [(q.get("name"), (q.get("acceptedAnswer") or {}).get("text"))
+            for q in faqs[0].get("mainEntity", []) if q.get("@type") == "Question"]
+    check(data == visible, f"{url}: o FAQPage tem de ter o mesmo texto do FAQ visível")
+    check(all((q.get("acceptedAnswer") or {}).get("@type") == "Answer" for q in faqs[0].get("mainEntity", [])),
+          f"{url}: cada Question do FAQPage precisa de acceptedAnswer do tipo Answer")
+
 
 def json_ld_nodes(check, url, html):
     """Lê o único bloco JSON-LD da página e devolve os nós do @graph por @type (ou {} se falhar)."""
@@ -1550,12 +1630,21 @@ def check_json_ld(check, url, html, lang, interior):
         check({t for t, _ in areas} == {"Country", "Continent"} and ("Country", "Portugal") in areas,
               f"{url}: areaServed deve ser Portugal (Country) e Europa (Continent), é {areas}")
         check(org.get("sameAs") == [LINKEDIN], f"{url}: sameAs deve ser [{LINKEDIN}], é {org.get('sameAs')}")
+        brand = org.get("brand") or {}
+        check(brand.get("@id") == NAVEGO_ID and brand.get("name") == "Navego" and brand.get("url") == "https://navego.pt/",
+              f"{url}: Organization sem brand Navego ({NAVEGO_ID})")
+        contact = org.get("contactPoint") or {}
+        check(contact.get("@type") == "ContactPoint" and contact.get("email") == EMAIL
+              and contact.get("telephone") == PHONE_HREF[len("tel:"):] and contact.get("contactType"),
+              f"{url}: Organization sem contactPoint com email, telefone e contactType")
+        check(contact.get("url") == SITE + CONTACT[lang], f"{url}: contactPoint com url {contact.get('url')}")
     sites = nodes.get("WebSite", [])
     check(len(sites) == 1, f"{url}: JSON-LD deve ter um WebSite, tem {len(sites)}")
     if sites:
         check(sites[0].get("inLanguage") == lang, f"{url}: WebSite com inLanguage {sites[0].get('inLanguage')}, esperado {lang}")
         check(sites[0].get("url") == SITE + HOME[lang], f"{url}: WebSite com url {sites[0].get('url')}")
         check(sites[0].get("publisher") == {"@id": ORG_ID}, f"{url}: WebSite sem publisher {ORG_ID}")
+        check(sites[0].get("name") == BRAND_NAME, f"{url}: WebSite com name {sites[0].get('name')}, esperado {BRAND_NAME}")
 
     crumbs = nodes.get("BreadcrumbList", [])
     check(len(crumbs) == (1 if interior else 0),
@@ -1582,6 +1671,8 @@ def check_json_ld(check, url, html, lang, interior):
         check(isinstance(image, str) and image.startswith(SITE + "/") and file_for(image[len(SITE):]).exists(),
               f"{url}: CreativeWork sem imagem do site ({image})")
         check(w.get("author") == {"@id": ORG_ID}, f"{url}: CreativeWork sem autor {ORG_ID}")
+    check_apps(check, url, html, nodes)
+    check_faq(check, url, html, nodes)
 
 
 def check_sitemap_lastmod(check, xml):
@@ -1690,6 +1781,7 @@ def main():
             check_get_it_vac(check, url, raw, lang, p)
             check_obidos(check, url, raw, lang, p)
             check_json_ld(check, url, raw, lang, url not in HOME.values())
+            check_brand_name(check, url, raw, p.meta)
             check("revez3d.thr33.xyz/tutorial" not in raw, f"{url}: o tutorial do Revez3D não entra no site do estúdio")
             pages_raw[url] = raw
             check_page_icons(check, url, p, raw, url in ("/", "/en/"), url in ("/servicos/", "/en/services/"))
