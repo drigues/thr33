@@ -59,7 +59,13 @@
           "name": "LinkedIn",
           "url": "https://www.linkedin.com/company/thr33-xyz/"
         }
-      ]
+      ],
+      "contact_type": "customer service",
+      "brand": {
+        "name": "Navego",
+        "url": "https://navego.pt/",
+        "id": "https://navego.pt/#organization"
+      }
     }
   },
   "projects": [
@@ -380,6 +386,42 @@
                 "<a href=\"/en/products/get-it-vac/\">Get It Vac</a>: an arcade game controlled by a mini robot vacuum."
               ],
               "icon": "gamepad-2"
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "faq",
+          "label": "FAQ",
+          "h2": "Frequently asked questions",
+          "items": [
+            {
+              "q": "What does Thr33 Labs do?",
+              "a": "We are an interactive technology studio. We work in three areas: technology consulting, digital products (iOS and Android apps and web platforms) and interactive experiences, which connect physical objects to the digital world and include games for brands and events."
+            },
+            {
+              "q": "Who do you work with?",
+              "a": "Small businesses and startups launching or renewing a digital product, teams that need extra technical capacity or a second opinion, brands and event organisers who want activations and games, and architects and interior designers who want to show projects in augmented reality."
+            },
+            {
+              "q": "Where is Thr33 Labs based?",
+              "a": "Our registered office is in Sobral da Lagoa, Óbidos, Portugal. We work with clients in Portugal and across Europe, in Portuguese and English."
+            },
+            {
+              "q": "How do I start a project?",
+              "a": "Email <a href=\"mailto:hello@thr33.xyz\">hello@thr33.xyz</a> or call +351 936 466 845 and tell us what you need and your timeline. We reply with questions and next steps and, where it makes sense, a proposal."
+            },
+            {
+              "q": "How long does a project take?",
+              "a": "It depends on the scope. Timeline, scope and cost are set in writing in the proposal before we start, and we warn you early if something changes. We work in short cycles, with prototypes you can test. For example, <a href=\"/en/products/get-it-vac/\">Get It Vac</a> took 5 days, from the first sketch to the game going live."
+            },
+            {
+              "q": "Can I hire you for just one part?",
+              "a": "Yes. The three areas combine to fit each project: you can hire us for one of them, such as a technical audit, or for the whole journey, from idea to released product."
+            },
+            {
+              "q": "Do you publish apps on the App Store and Google Play?",
+              "a": "Yes, publishing is part of the work. <a href=\"/en/products/obidos/\">Óbidos — Guia da Vila</a> is on the App Store, Google Play and the web."
             }
           ]
         },
@@ -947,7 +989,13 @@
             }
           ]
         }
-      ]
+      ],
+      "app": {
+        "type": "SoftwareApplication",
+        "category": "GameApplication",
+        "os": "Web",
+        "url": "https://vac.navego.pt/"
+      }
     },
     "obidos": {
       "title": "Óbidos — Guia da Vila · Case study · Thr33 Labs",
@@ -1389,7 +1437,22 @@
             }
           ]
         }
-      ]
+      ],
+      "app": {
+        "type": "MobileApplication",
+        "category": "TravelApplication",
+        "os": "iOS, Android",
+        "url": "https://obidos.navego.pt/",
+        "stores": [
+          "https://apps.apple.com/app/id6842543941",
+          "https://play.google.com/store/apps/details?id=pt.navego.obidos"
+        ],
+        "languages": [
+          "pt-PT",
+          "en"
+        ],
+        "free": true
+      }
     }
   },
   "notfound": {

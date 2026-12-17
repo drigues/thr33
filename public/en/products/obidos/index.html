@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=f6018e87">
-  <link rel="stylesheet" href="/assets/site.css?v=d18d8b8c">
+  <link rel="stylesheet" href="/assets/site.css?v=de9c2d6a">
   <!-- Sem defer: põe a classe .js no html antes de pintar; o resto corre no DOMContentLoaded. -->
   <script src="/assets/js/site.js?v=db50fb86"></script>
   <!-- Consentimento de cookies e Google Analytics: o gtag.js só se pede depois de aceitar. -->
@@ -66,7 +66,24 @@
       ],
       "sameAs": [
         "https://www.linkedin.com/company/thr33-xyz/"
-      ]
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "hello@thr33.xyz",
+        "telephone": "+351936466845",
+        "url": "https://thr33.xyz/en/contact/",
+        "availableLanguage": [
+          "pt-PT",
+          "en"
+        ]
+      },
+      "brand": {
+        "@type": "Organization",
+        "@id": "https://navego.pt/#organization",
+        "name": "Navego",
+        "url": "https://navego.pt/"
+      }
     },
     {
       "@type": "WebSite",
@@ -114,6 +131,37 @@
       },
       "publisher": {
         "@id": "https://thr33.xyz/#organization"
+      },
+      "about": {
+        "@id": "https://thr33.xyz/en/products/obidos/#app"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://thr33.xyz/en/products/obidos/#app",
+      "name": "Óbidos — Guia da Vila",
+      "description": "A free guide to the village of Óbidos for iPhone, Android and the web, in Portuguese and English: a 3D flight over the walls, 23 points in walking order and five characters who tell the story of each place.",
+      "url": "https://obidos.navego.pt/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "iOS, Android",
+      "sameAs": [
+        "https://apps.apple.com/app/id6842543941",
+        "https://play.google.com/store/apps/details?id=pt.navego.obidos"
+      ],
+      "inLanguage": [
+        "pt-PT",
+        "en"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@id": "https://thr33.xyz/#organization"
+      },
+      "publisher": {
+        "@id": "https://navego.pt/#organization"
       }
     }
   ]

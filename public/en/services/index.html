@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css?v=f6018e87">
-  <link rel="stylesheet" href="/assets/site.css?v=d18d8b8c">
+  <link rel="stylesheet" href="/assets/site.css?v=de9c2d6a">
   <!-- Sem defer: põe a classe .js no html antes de pintar; o resto corre no DOMContentLoaded. -->
   <script src="/assets/js/site.js?v=db50fb86"></script>
   <!-- Consentimento de cookies e Google Analytics: o gtag.js só se pede depois de aceitar. -->
@@ -66,7 +66,24 @@
       ],
       "sameAs": [
         "https://www.linkedin.com/company/thr33-xyz/"
-      ]
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "hello@thr33.xyz",
+        "telephone": "+351936466845",
+        "url": "https://thr33.xyz/en/contact/",
+        "availableLanguage": [
+          "pt-PT",
+          "en"
+        ]
+      },
+      "brand": {
+        "@type": "Organization",
+        "@id": "https://navego.pt/#organization",
+        "name": "Navego",
+        "url": "https://navego.pt/"
+      }
     },
     {
       "@type": "WebSite",
@@ -92,6 +109,69 @@
           "position": 2,
           "name": "Services",
           "item": "https://thr33.xyz/en/services/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thr33.xyz/en/services/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Thr33 Labs do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are an interactive technology studio. We work in three areas: technology consulting, digital products (iOS and Android apps and web platforms) and interactive experiences, which connect physical objects to the digital world and include games for brands and events."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small businesses and startups launching or renewing a digital product, teams that need extra technical capacity or a second opinion, brands and event organisers who want activations and games, and architects and interior designers who want to show projects in augmented reality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Thr33 Labs based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our registered office is in Sobral da Lagoa, Óbidos, Portugal. We work with clients in Portugal and across Europe, in Portuguese and English."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start a project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email hello@thr33.xyz or call +351 936 466 845 and tell us what you need and your timeline. We reply with questions and next steps and, where it makes sense, a proposal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a project take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the scope. Timeline, scope and cost are set in writing in the proposal before we start, and we warn you early if something changes. We work in short cycles, with prototypes you can test. For example, Get It Vac took 5 days, from the first sketch to the game going live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I hire you for just one part?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The three areas combine to fit each project: you can hire us for one of them, such as a technical audit, or for the whole journey, from idea to released product."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you publish apps on the App Store and Google Play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, publishing is part of the work. Óbidos — Guia da Vila is on the App Store, Google Play and the web."
+          }
         }
       ]
     }
@@ -198,6 +278,43 @@
         </div>
       </section>
     </div>
+
+    <section class="band" aria-labelledby="faq">
+      <div class="wrap">
+        <p class="label"><span class="label-num">(04)</span> FAQ</p>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>What does Thr33 Labs do?</h3>
+            <div class="faq-answer"><p>We are an interactive technology studio. We work in three areas: technology consulting, digital products (iOS and Android apps and web platforms) and interactive experiences, which connect physical objects to the digital world and include games for brands and events.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3>Who do you work with?</h3>
+            <div class="faq-answer"><p>Small businesses and startups launching or renewing a digital product, teams that need extra technical capacity or a second opinion, brands and event organisers who want activations and games, and architects and interior designers who want to show projects in augmented reality.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3>Where is Thr33 Labs based?</h3>
+            <div class="faq-answer"><p>Our registered office is in Sobral da Lagoa, Óbidos, Portugal. We work with clients in Portugal and across Europe, in Portuguese and English.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3>How do I start a project?</h3>
+            <div class="faq-answer"><p>Email <a href="mailto:hello@thr33.xyz">hello@thr33.xyz</a> or call +351 936 466 845 and tell us what you need and your timeline. We reply with questions and next steps and, where it makes sense, a proposal.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3>How long does a project take?</h3>
+            <div class="faq-answer"><p>It depends on the scope. Timeline, scope and cost are set in writing in the proposal before we start, and we warn you early if something changes. We work in short cycles, with prototypes you can test. For example, <a href="/en/products/get-it-vac/">Get It Vac</a> took 5 days, from the first sketch to the game going live.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3>Can I hire you for just one part?</h3>
+            <div class="faq-answer"><p>Yes. The three areas combine to fit each project: you can hire us for one of them, such as a technical audit, or for the whole journey, from idea to released product.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3>Do you publish apps on the App Store and Google Play?</h3>
+            <div class="faq-answer"><p>Yes, publishing is part of the work. <a href="/en/products/obidos/">Óbidos — Guia da Vila</a> is on the App Store, Google Play and the web.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="band scene-telha" data-scene="telha" aria-labelledby="proposal">
       <div class="wrap">
